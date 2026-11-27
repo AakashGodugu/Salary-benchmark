@@ -1,0 +1,8 @@
+Feature,Pearson_r_with_Salary
+Years of Experience,0.9247
+Age,0.917
+Education_Rank,0.6619
+Seniority_Rank,0.7393
+Experience_Squared,0.8864
+Exp_x_Edu,0.8697
+Gender_Binary,0.0814

@@ -1,0 +1,7 @@
+Seniority_Label,Count,Mean_Salary,Median_Salary
+Junior,62,46290.32,45000.0
+Mid-level,53,71509.43,60000.0
+Senior,79,117658.23,110000.0
+Manager/Lead,90,103833.33,107500.0
+Director,36,175694.44,180000.0
+Executive,4,215000.0,210000.0

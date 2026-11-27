@@ -1,0 +1,30 @@
+# Virtual environments and secrets
+venv/
+.venv/
+env/
+.env
+
+# Python cache
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Datasets and spreadsheets (college GitHub rule: do not push raw/large CSVs)
+*.csv
+!reports/tables/*.csv
+*.xlsx
+*.zip
+
+# Model artifacts (excluded by default; revisit if deploying via Streamlit Cloud)
+*.pkl
+*.joblib
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

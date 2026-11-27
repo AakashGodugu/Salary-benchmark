@@ -1,0 +1,7 @@
+Check,Statistic,P_Value,Passed_at_0.05
+Shapiro-Wilk (Bachelor's),0.8878,9.139071180798842e-11,False
+Shapiro-Wilk (Master's),0.9448,0.0007537009329314959,False
+Shapiro-Wilk (PhD),0.8963,0.0011185125828864812,False
+Shapiro-Wilk (Pooled ANOVA Residuals),0.9538,1.4215048175940708e-08,False
+Levene's Test (center='median' / Brown-Forsythe),9.9276,6.55517752507496e-05,False
+Levene's Test (center='mean'),13.5755,2.189466208339395e-06,False

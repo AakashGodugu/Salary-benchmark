@@ -1,0 +1,4 @@
+Dataset,Test,Statistic_Name,Statistic,P_Value,Effect_Size_Name,Effect_Size,Reject_H0_at_0.05
+"Deduplicated (Primary, n=324)",One-Way ANOVA (Fisher),"F(2, 321)",130.2402,3.8563801833923515e-42,eta^2 / omega^2,0.4480 / 0.4438,True
+"Deduplicated (Primary, n=324)",Welch One-Way ANOVA,"F_welch(2, 119.05)",177.0987,2.1066676915763133e-36,omega^2 (approx. from standard ANOVA — see note),0.4438,True
+"Deduplicated (Primary, n=324)",Kruskal-Wallis H-Test,H(df=2),141.8065,1.611021747671196e-31,epsilon^2,0.4355,True

@@ -1,0 +1,4 @@
+Group1,Group2,Mean_Diff_G2_minus_G1,P_Adj,CI_95_Low,CI_95_High,Reject_H0
+Bachelor's,Master's,53540.3602,0.0,42735.1899,64345.5304,True
+Bachelor's,PhD,83723.5103,0.0,69266.4142,98180.6065,True
+Master's,PhD,30183.1502,0.0,14358.8352,46007.4651,True

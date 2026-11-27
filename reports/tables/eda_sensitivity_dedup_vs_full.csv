@@ -1,0 +1,7 @@
+Dataset_Variant,Total_N,Education_Level,Group_Count,Mean_Salary,Median_Salary,Std_Salary
+Deduplicated (Primary),324,Bachelor's,191,74371.73,65000.0,35035.67
+Deduplicated (Primary),324,Master's,91,127912.09,120000.0,41747.03
+Deduplicated (Primary),324,PhD,42,158095.24,157500.0,25446.08
+With Duplicates (Sensitivity),373,Bachelor's,224,74910.71,65000.0,34520.95
+With Duplicates (Sensitivity),373,Master's,98,129795.92,120000.0,41659.63
+With Duplicates (Sensitivity),373,PhD,51,157843.14,155000.0,23393.48

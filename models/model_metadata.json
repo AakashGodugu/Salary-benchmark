@@ -1,0 +1,79 @@
+{
+  "best_model_name": "Gradient Boosting",
+  "best_feature_set": "set_C",
+  "metrics": {
+    "Model": "Gradient Boosting",
+    "Feature_Set": "set_C",
+    "CV_R2_Mean": 0.9153,
+    "CV_R2_SD": 0.0415,
+    "CV_RMSE_Mean": 13417.54,
+    "CV_MAE_Mean": 9081.8,
+    "Train_R2": 0.9731,
+    "Test_R2": 0.9541,
+    "Overfit_Gap_R2": 0.019,
+    "Train_RMSE": 7905.46,
+    "Test_RMSE": 10421.46,
+    "Train_MAE": 5894.18,
+    "Test_MAE": 6834.85
+  },
+  "raw_input_columns": [
+    "Age",
+    "Gender",
+    "Education Level",
+    "Job Title",
+    "Years of Experience"
+  ],
+  "valid_genders": [
+    "Female",
+    "Male"
+  ],
+  "valid_education_levels": [
+    "Bachelor's",
+    "Master's",
+    "PhD"
+  ],
+  "common_job_titles": [
+    "Director of Operations",
+    "Director of Marketing",
+    "Senior Marketing Manager",
+    "Senior Project Manager",
+    "Senior Data Scientist",
+    "Senior Financial Analyst",
+    "Senior Business Analyst",
+    "Junior Financial Analyst",
+    "Senior Human Resources Manager",
+    "Senior Product Manager",
+    "Senior Operations Manager",
+    "Junior Marketing Coordinator",
+    "Senior Software Engineer",
+    "Senior Marketing Analyst",
+    "Junior Operations Analyst",
+    "Junior Sales Representative",
+    "Junior Business Analyst",
+    "Junior Marketing Specialist",
+    "Senior Business Development Manager",
+    "Junior Business Development Associate",
+    "Senior Financial Manager",
+    "Sales Manager",
+    "Marketing Coordinator",
+    "Senior Scientist",
+    "Junior Accountant",
+    "Senior Project Coordinator",
+    "Junior Marketing Analyst",
+    "Senior Software Developer",
+    "Junior Marketing Manager",
+    "Junior Project Manager"
+  ],
+  "experience_range": [
+    0.0,
+    25.0
+  ],
+  "age_range": [
+    23,
+    53
+  ],
+  "salary_range": [
+    30000,
+    250000
+  ]
+}

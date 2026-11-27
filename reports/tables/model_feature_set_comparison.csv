@@ -1,0 +1,13 @@
+Feature_Set,Model,CV_R2_Mean,Test_R2,Test_RMSE,Test_MAE,Overfit_Gap_R2
+set_C,Gradient Boosting,0.9153,0.9541,10421.46,6834.85,0.019
+set_B,Gradient Boosting,0.9138,0.9494,10940.19,7326.09,0.021
+set_C,Random Forest,0.911,0.9602,9703.28,6590.02,0.0094
+set_B,Random Forest,0.9088,0.9582,9947.21,6571.18,0.008
+set_A,Gradient Boosting,0.9045,0.9343,12467.54,7828.1,0.0269
+set_B,Ridge Regression,0.8999,0.9226,13532.29,10199.38,-0.0071
+set_C,Ridge Regression,0.8998,0.9251,13314.18,9922.46,-0.0061
+set_A,Random Forest,0.8972,0.94,11917.9,7836.25,0.0117
+set_B,Linear Regression,0.8962,0.9263,13208.54,9988.67,-0.009
+set_C,Linear Regression,0.8921,0.9268,13159.89,9925.28,-0.0039
+set_A,Ridge Regression,0.8857,0.9074,14800.1,10428.15,-0.0064
+set_A,Linear Regression,0.8841,0.9101,14580.69,10009.26,-0.0063

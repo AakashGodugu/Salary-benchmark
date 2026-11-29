@@ -20,20 +20,20 @@ An end-to-end Data Science and Machine Learning project that standardizes job ti
 salary-benchmarking-project/
 │
 ├── .streamlit/
-│   └── config.toml               # Streamlit theme & toolbar configuration
+│   └── config.toml
 │
 ├── app/
-│   └── streamlit_app.py          # Interactive Streamlit salary benchmarking dashboard
+│   └── streamlit_app.py
 │
 ├── data/
 │   ├── raw/
-│   │   └── Salary Data.csv       # Original dataset (preserved untouched)
+│   │   └── Salary Data.csv
 │   └── processed/
-│       └── cleaned_salary_data.csv # Cleaned primary dataset (324 rows × 7 columns)
+│       └── cleaned_salary_data.csv
 │
 ├── models/
-│   ├── best_salary_model.joblib  # Trained end-to-end scikit-learn Pipeline
-│   └── model_metadata.json       # Candidate models, hyperparameters, and test metrics
+│   ├── best_salary_model.joblib
+│   └── model_metadata.json
 │
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
@@ -43,25 +43,25 @@ salary-benchmarking-project/
 │   └── 05_regression_modeling.ipynb
 │
 ├── reports/
-│   ├── figures/                  # 19 generated figures (univariate, ANOVA, regressions)
-│   ├── tables/                   # 18 generated summary and diagnostic CSV tables
-│   └── data_quality_report.md    # Structured data cleaning and audit log
+│   ├── figures/
+│   ├── tables/
+│   └── data_quality_report.md
 │
 ├── src/
 │   ├── __init__.py
-│   ├── data_preprocessing.py     # Data validation, cleaning, and standardization
-│   ├── exploratory_analysis.py   # Statistical summaries and visualization generation
-│   ├── statistical_analysis.py   # ANOVA, Welch ANOVA, Games-Howell, Kruskal-Wallis
-│   ├── feature_engineering.py    # Seniority extraction, VIF analysis, feature pipelines
-│   ├── model_training.py         # Model evaluation, cross-validation, and pipeline persistence
-│   └── salary_prediction.py      # Validation helpers and inference functions
+│   ├── data_preprocessing.py
+│   ├── exploratory_analysis.py
+│   ├── statistical_analysis.py
+│   ├── feature_engineering.py
+│   ├── model_training.py
+│   └── salary_prediction.py
 │
 ├── tests/
-│   ├── test_data_cleaning.py     # Data cleaning and standardization tests
-│   ├── test_statistical_analysis.py # Hypothesis testing and effect size tests
-│   ├── test_feature_engineering.py  # Seniority, VIF, leakage, and OHE tests
-│   ├── test_model_training.py    # Pipeline leak-free training tests
-│   └── test_salary_prediction.py # AppTest UI render and prediction tests
+│   ├── test_data_cleaning.py
+│   ├── test_statistical_analysis.py
+│   ├── test_feature_engineering.py
+│   ├── test_model_training.py
+│   └── test_salary_prediction.py
 │
 ├── .gitignore
 ├── requirements.txt
@@ -122,13 +122,8 @@ cd Salary-benchmark
 
 ### 2. Create and Activate Virtual Environment
 ```bash
-# Windows
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-
-# Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
 ```
 
 ### 3. Install Dependencies

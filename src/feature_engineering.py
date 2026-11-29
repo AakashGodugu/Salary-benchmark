@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-import warnings
 from pathlib import Path
 from typing import Any
 
@@ -14,15 +13,11 @@ import seaborn as sns
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import (
-    LabelEncoder,
-    MinMaxScaler,
     OneHotEncoder,
-    OrdinalEncoder,
     StandardScaler,
 )
 
 from src.data_preprocessing import (
-    EDUCATION_ORDER,
     PROCESSED_DATA_PATH,
     PROJECT_ROOT,
 )

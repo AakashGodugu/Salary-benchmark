@@ -9,10 +9,7 @@ from src.feature_engineering import (
     TARGET_COLUMN,
     add_derived_features,
     build_pipeline_set_A,
-    build_pipeline_set_B,
-    build_pipeline_set_C,
     cap_job_title,
-    compute_vif,
     extract_seniority,
     run_feature_engineering_pipeline,
 )

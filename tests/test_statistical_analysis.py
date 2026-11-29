@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from src.statistical_analysis import (
     check_anova_assumptions,

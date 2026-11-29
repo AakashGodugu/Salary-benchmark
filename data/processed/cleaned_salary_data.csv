@@ -1,0 +1,325 @@
+Age,Gender,Education Level,Job Title,Years of Experience,Salary,Job_Title_Standardized
+32,Male,Bachelor's,Software Engineer,5.0,90000,Software Engineer
+28,Female,Master's,Data Analyst,3.0,65000,Data Analyst
+45,Male,PhD,Senior Manager,15.0,150000,Senior Manager
+36,Female,Bachelor's,Sales Associate,7.0,60000,Sales Associate
+52,Male,Master's,Director,20.0,200000,Director
+29,Male,Bachelor's,Marketing Analyst,2.0,55000,Marketing Analyst
+42,Female,Master's,Product Manager,12.0,120000,Product Manager
+31,Male,Bachelor's,Sales Manager,4.0,80000,Sales Manager
+26,Female,Bachelor's,Marketing Coordinator,1.0,45000,Marketing Coordinator
+38,Male,PhD,Senior Scientist,10.0,110000,Senior Scientist
+29,Male,Master's,Software Developer,3.0,75000,Software Developer
+48,Female,Bachelor's,HR Manager,18.0,140000,Human Resources Manager
+35,Male,Bachelor's,Financial Analyst,6.0,65000,Financial Analyst
+40,Female,Master's,Project Manager,14.0,130000,Project Manager
+27,Male,Bachelor's,Customer Service Rep,2.0,40000,Customer Service Representative
+44,Male,Bachelor's,Operations Manager,16.0,125000,Operations Manager
+33,Female,Master's,Marketing Manager,7.0,90000,Marketing Manager
+39,Male,PhD,Senior Engineer,12.0,115000,Senior Engineer
+25,Female,Bachelor's,Data Entry Clerk,0.0,35000,Data Entry Clerk
+51,Male,Bachelor's,Sales Director,22.0,180000,Sales Director
+34,Female,Master's,Business Analyst,5.0,80000,Business Analyst
+47,Male,Master's,VP of Operations,19.0,190000,Vice President of Operations
+30,Male,Bachelor's,IT Support,2.0,50000,IT Support
+36,Female,Bachelor's,Recruiter,9.0,60000,Recruiter
+41,Male,Master's,Financial Manager,13.0,140000,Financial Manager
+28,Female,Bachelor's,Social Media Specialist,3.0,45000,Social Media Specialist
+37,Female,Master's,Software Manager,11.0,110000,Software Manager
+24,Male,Bachelor's,Junior Developer,1.0,40000,Junior Developer
+43,Female,PhD,Senior Consultant,15.0,140000,Senior Consultant
+33,Male,Master's,Product Designer,6.0,90000,Product Designer
+50,Male,Bachelor's,CEO,25.0,250000,CEO
+31,Female,Bachelor's,Accountant,4.0,55000,Accountant
+29,Male,Master's,Data Scientist,3.0,75000,Data Scientist
+39,Female,Bachelor's,Marketing Specialist,10.0,65000,Marketing Specialist
+46,Male,PhD,Senior Manager,20.0,170000,Senior Manager
+27,Male,Bachelor's,Technical Writer,2.0,45000,Technical Writer
+35,Female,Bachelor's,HR Generalist,7.0,60000,Human Resources Generalist
+42,Male,Master's,Project Engineer,14.0,115000,Project Engineer
+26,Female,Bachelor's,Customer Success Rep,1.0,40000,Customer Success Representative
+49,Male,Bachelor's,Sales Executive,21.0,160000,Sales Executive
+34,Female,Master's,UX Designer,5.0,80000,UX Designer
+48,Male,Master's,Operations Director,18.0,190000,Operations Director
+30,Male,Bachelor's,Network Engineer,3.0,60000,Network Engineer
+36,Female,Bachelor's,Administrative Assistant,8.0,45000,Administrative Assistant
+41,Male,Master's,Strategy Consultant,13.0,130000,Strategy Consultant
+28,Female,Bachelor's,Copywriter,2.0,40000,Copywriter
+32,Male,Bachelor's,Account Manager,5.0,75000,Account Manager
+45,Female,Master's,Director of Marketing,16.0,180000,Director of Marketing
+38,Male,PhD,Senior Scientist,11.0,120000,Senior Scientist
+25,Male,Bachelor's,Help Desk Analyst,0.0,35000,Help Desk Analyst
+51,Female,Bachelor's,Customer Service Manager,22.0,130000,Customer Service Manager
+33,Male,Master's,Business Intelligence Analyst,7.0,85000,Business Intelligence Analyst
+40,Female,Bachelor's,Event Coordinator,12.0,60000,Event Coordinator
+47,Male,Master's,VP of Finance,19.0,200000,Vice President of Finance
+29,Female,Bachelor's,Graphic Designer,3.0,50000,Graphic Designer
+36,Male,Bachelor's,Sales Manager,9.0,95000,Sales Manager
+27,Female,Master's,UX Researcher,2.0,65000,UX Researcher
+43,Male,PhD,Senior Engineer,17.0,140000,Senior Engineer
+30,Female,Bachelor's,Social Media Manager,4.0,55000,Social Media Manager
+35,Male,Master's,Product Manager,7.0,105000,Product Manager
+51,Female,Master's,Director of Operations,23.0,170000,Director of Operations
+29,Male,Bachelor's,Marketing Analyst,3.0,50000,Marketing Analyst
+40,Female,Bachelor's,HR Manager,12.0,80000,Human Resources Manager
+47,Male,PhD,Senior Data Scientist,21.0,180000,Senior Data Scientist
+26,Male,Bachelor's,Junior Accountant,1.0,35000,Junior Accountant
+38,Female,Master's,Digital Marketing Manager,10.0,90000,Digital Marketing Manager
+46,Male,Bachelor's,IT Manager,19.0,120000,IT Manager
+31,Female,Bachelor's,Customer Service Representative,5.0,45000,Customer Service Representative
+34,Male,Master's,Business Development Manager,8.0,90000,Business Development Manager
+49,Female,Master's,Senior Financial Analyst,18.0,150000,Senior Financial Analyst
+33,Male,Bachelor's,Web Developer,6.0,65000,Web Developer
+39,Female,Bachelor's,Recruiter,11.0,70000,Recruiter
+45,Male,PhD,Research Director,16.0,190000,Research Director
+28,Male,Bachelor's,Technical Support Specialist,2.0,40000,Technical Support Specialist
+42,Female,Master's,Creative Director,14.0,120000,Creative Director
+37,Male,Bachelor's,Project Manager,10.0,95000,Project Manager
+50,Female,Bachelor's,Operations Manager,22.0,160000,Operations Manager
+32,Male,Master's,Senior Software Engineer,6.0,100000,Senior Software Engineer
+48,Female,Master's,Human Resources Director,20.0,180000,Human Resources Director
+30,Female,Bachelor's,Content Marketing Manager,3.0,55000,Content Marketing Manager
+36,Male,Bachelor's,Technical Recruiter,8.0,70000,Technical Recruiter
+41,Female,Master's,Data Analyst,13.0,80000,Data Analyst
+25,Male,Bachelor's,Sales Representative,0.0,30000,Sales Representative
+52,Male,PhD,Chief Technology Officer,24.0,250000,Chief Technology Officer
+29,Female,Bachelor's,Junior Designer,2.0,40000,Junior Designer
+34,Female,Master's,Financial Advisor,10.0,95000,Financial Advisor
+27,Male,Bachelor's,Junior Account Manager,2.0,45000,Junior Account Manager
+40,Female,Bachelor's,HR Generalist,15.0,80000,Human Resources Generalist
+46,Male,Master's,Senior Project Manager,21.0,135000,Senior Project Manager
+31,Female,Bachelor's,Marketing Coordinator,6.0,55000,Marketing Coordinator
+36,Male,PhD,Principal Scientist,11.0,120000,Principal Scientist
+29,Female,Bachelor's,Sales Associate,3.0,40000,Sales Associate
+43,Male,Bachelor's,Supply Chain Manager,18.0,105000,Supply Chain Manager
+52,Female,Master's,Senior Marketing Manager,25.0,170000,Senior Marketing Manager
+33,Male,Bachelor's,Business Analyst,7.0,75000,Business Analyst
+39,Female,Bachelor's,Training Specialist,12.0,65000,Training Specialist
+47,Male,PhD,Research Scientist,22.0,160000,Research Scientist
+26,Male,Bachelor's,Junior Software Developer,1.0,35000,Junior Software Developer
+38,Female,Master's,Public Relations Manager,10.0,90000,Public Relations Manager
+45,Male,Bachelor's,Operations Analyst,20.0,110000,Operations Analyst
+31,Female,Bachelor's,Event Coordinator,5.0,45000,Event Coordinator
+35,Male,Master's,Product Marketing Manager,8.0,95000,Product Marketing Manager
+49,Female,Master's,Senior HR Manager,19.0,150000,Senior Human Resources Manager
+33,Male,Bachelor's,Junior Web Developer,5.0,50000,Junior Web Developer
+39,Female,Master's,Senior Project Coordinator,13.0,80000,Senior Project Coordinator
+44,Male,PhD,Chief Data Officer,16.0,220000,Chief Data Officer
+30,Female,Bachelor's,Digital Content Producer,3.0,50000,Digital Content Producer
+36,Male,Bachelor's,IT Support Specialist,7.0,60000,IT Support Specialist
+41,Female,Master's,Senior Marketing Analyst,14.0,100000,Senior Marketing Analyst
+28,Male,Bachelor's,Customer Success Manager,2.0,40000,Customer Success Manager
+42,Female,Master's,Senior Graphic Designer,15.0,110000,Senior Graphic Designer
+37,Male,Bachelor's,Software Project Manager,9.0,95000,Software Project Manager
+50,Female,Bachelor's,Supply Chain Analyst,22.0,130000,Supply Chain Analyst
+32,Male,Master's,Senior Business Analyst,6.0,90000,Senior Business Analyst
+23,Female,Bachelor's,Junior Marketing Analyst,0.5,35000,Junior Marketing Analyst
+31,Male,Master's,Senior Financial Analyst,6.0,95000,Senior Financial Analyst
+40,Female,Bachelor's,Office Manager,15.0,65000,Office Manager
+48,Male,PhD,Principal Engineer,20.0,170000,Principal Engineer
+29,Female,Bachelor's,Junior HR Generalist,3.0,45000,Junior Human Resources Generalist
+35,Male,Master's,Senior Product Manager,10.0,120000,Senior Product Manager
+42,Female,Bachelor's,Sales Manager,17.0,100000,Sales Manager
+53,Male,Master's,Director of Marketing,25.0,180000,Director of Marketing
+33,Female,Bachelor's,Junior Operations Analyst,5.0,50000,Junior Operations Analyst
+38,Male,Bachelor's,Customer Service Manager,11.0,80000,Customer Service Manager
+44,Female,PhD,Senior Scientist,16.0,140000,Senior Scientist
+26,Male,Bachelor's,Junior Accountant,2.0,40000,Junior Accountant
+37,Female,Master's,Senior HR Generalist,9.0,95000,Senior Human Resources Generalist
+45,Male,Bachelor's,Sales Operations Manager,18.0,110000,Sales Operations Manager
+32,Female,Bachelor's,Marketing Coordinator,4.0,50000,Marketing Coordinator
+34,Male,Master's,Senior Software Developer,8.0,105000,Senior Software Developer
+50,Female,Master's,Director of Operations,21.0,160000,Director of Operations
+29,Male,Bachelor's,Junior Web Designer,3.0,45000,Junior Web Designer
+40,Female,Master's,Senior Training Specialist,12.0,100000,Senior Training Specialist
+47,Male,PhD,Senior Research Scientist,22.0,160000,Senior Research Scientist
+27,Male,Bachelor's,Junior Sales Representative,1.0,35000,Junior Sales Representative
+39,Female,Bachelor's,Administrative Assistant,10.0,55000,Administrative Assistant
+46,Male,Master's,Senior Project Manager,19.0,140000,Senior Project Manager
+30,Female,Bachelor's,Junior Marketing Manager,4.0,50000,Junior Marketing Manager
+36,Male,Bachelor's,Junior Data Analyst,7.0,60000,Junior Data Analyst
+43,Female,Master's,Senior Product Marketing Manager,14.0,120000,Senior Product Marketing Manager
+28,Male,Bachelor's,Junior Business Analyst,2.0,40000,Junior Business Analyst
+41,Female,Master's,Senior Marketing Manager,13.0,110000,Senior Marketing Manager
+33,Male,Bachelor's,Junior Software Developer,5.0,50000,Junior Software Developer
+47,Male,Bachelor's,Senior Sales Manager,20.0,135000,Senior Sales Manager
+25,Female,Master's,Junior Marketing Specialist,1.5,40000,Junior Marketing Specialist
+34,Male,Bachelor's,Senior Business Analyst,8.0,90000,Senior Business Analyst
+42,Female,PhD,Senior Data Scientist,16.0,150000,Senior Data Scientist
+31,Male,Bachelor's,Junior Project Manager,4.0,60000,Junior Project Manager
+38,Female,Bachelor's,Senior Accountant,10.0,80000,Senior Accountant
+45,Male,Master's,Director of Sales,19.0,175000,Director of Sales
+29,Female,Bachelor's,Junior Recruiter,3.0,45000,Junior Recruiter
+36,Male,Master's,Senior Business Development Manager,11.0,120000,Senior Business Development Manager
+43,Female,PhD,Senior Product Designer,18.0,140000,Senior Product Designer
+26,Male,Bachelor's,Junior Customer Support Specialist,2.0,35000,Junior Customer Support Specialist
+37,Female,Master's,Senior Marketing Analyst,9.0,95000,Senior Marketing Analyst
+44,Male,Bachelor's,Senior IT Support Specialist,14.0,110000,Senior IT Support Specialist
+32,Female,Bachelor's,Junior Financial Analyst,5.0,50000,Junior Financial Analyst
+33,Male,Master's,Senior Operations Manager,7.0,115000,Senior Operations Manager
+51,Female,PhD,Director of Human Resources,23.0,185000,Director of Human Resources
+28,Male,Bachelor's,Junior Software Engineer,2.0,40000,Junior Software Engineer
+39,Female,Bachelor's,Senior Sales Representative,12.0,90000,Senior Sales Representative
+48,Male,Master's,Director of Product Management,21.0,175000,Director of Product Management
+30,Female,Bachelor's,Junior Copywriter,3.0,45000,Junior Copywriter
+35,Male,Bachelor's,Senior Marketing Coordinator,7.0,80000,Senior Marketing Coordinator
+41,Female,Master's,Senior Human Resources Manager,13.0,120000,Senior Human Resources Manager
+27,Male,Bachelor's,Junior Business Development Associate,1.5,35000,Junior Business Development Associate
+40,Female,Bachelor's,Senior Account Manager,14.0,110000,Senior Account Manager
+46,Male,PhD,Senior Researcher,18.0,150000,Senior Researcher
+31,Female,Bachelor's,Junior HR Coordinator,4.0,50000,Junior Human Resources Coordinator
+34,Male,Master's,Senior Software Engineer,9.0,105000,Senior Software Engineer
+50,Female,Master's,Director of Finance,20.0,180000,Director of Finance
+29,Male,Bachelor's,Junior Marketing Coordinator,2.0,40000,Junior Marketing Coordinator
+43,Male,Bachelor's,Senior Project Manager,16.0,140000,Senior Project Manager
+26,Female,Master's,Junior Data Scientist,1.5,45000,Junior Data Scientist
+35,Male,Bachelor's,Senior Operations Analyst,7.0,85000,Senior Operations Analyst
+42,Female,PhD,Senior Marketing Manager,18.0,140000,Senior Marketing Manager
+31,Male,Bachelor's,Junior Accountant,4.0,50000,Junior Accountant
+38,Female,Bachelor's,Senior Human Resources Coordinator,10.0,80000,Senior Human Resources Coordinator
+46,Male,Master's,Director of Operations,20.0,170000,Director of Operations
+29,Female,Bachelor's,Junior Sales Representative,2.0,40000,Junior Sales Representative
+37,Male,Master's,Senior Business Analyst,9.0,105000,Senior Business Analyst
+44,Female,PhD,Senior UX Designer,15.0,145000,Senior UX Designer
+27,Male,Bachelor's,Junior Product Manager,2.0,40000,Junior Product Manager
+36,Female,Bachelor's,Senior Marketing Specialist,8.0,85000,Senior Marketing Specialist
+43,Male,Bachelor's,Senior IT Project Manager,14.0,130000,Senior IT Project Manager
+33,Female,Master's,Senior Financial Analyst,6.0,95000,Senior Financial Analyst
+34,Male,Bachelor's,Senior Quality Assurance Analyst,9.0,100000,Senior Quality Assurance Analyst
+50,Female,PhD,Director of Sales and Marketing,22.0,180000,Director of Sales and Marketing
+28,Male,Bachelor's,Junior Operations Analyst,1.5,35000,Junior Operations Analyst
+39,Female,Bachelor's,Senior Account Executive,12.0,95000,Senior Account Executive
+47,Male,Master's,Director of Business Development,19.0,170000,Director of Business Development
+30,Female,Bachelor's,Junior Social Media Manager,3.0,45000,Junior Social Media Manager
+34,Male,Bachelor's,Senior Product Manager,7.0,95000,Senior Product Manager
+40,Female,Master's,Senior Human Resources Specialist,13.0,120000,Senior Human Resources Specialist
+41,Female,Bachelor's,Senior Marketing Coordinator,11.0,90000,Senior Marketing Coordinator
+45,Male,PhD,Senior Data Analyst,17.0,155000,Senior Data Analyst
+32,Female,Bachelor's,Junior Account Manager,5.0,55000,Junior Account Manager
+35,Male,Master's,Senior Software Developer,9.0,110000,Senior Software Developer
+49,Female,Master's,Director of Human Capital,21.0,180000,Director of Human Capital
+30,Male,Bachelor's,Junior Advertising Coordinator,3.0,45000,Junior Advertising Coordinator
+44,Male,Bachelor's,Senior Sales Manager,16.0,130000,Senior Sales Manager
+27,Female,Master's,Junior UX Designer,1.5,45000,Junior UX Designer
+36,Male,Bachelor's,Senior Accountant,7.0,90000,Senior Accountant
+41,Female,PhD,Senior Marketing Director,17.0,160000,Senior Marketing Director
+31,Male,Bachelor's,Junior HR Generalist,4.0,50000,Junior Human Resources Generalist
+39,Female,Bachelor's,Senior Operations Manager,10.0,120000,Senior Operations Manager
+47,Male,Master's,Director of Finance,20.0,170000,Director of Finance
+30,Female,Bachelor's,Junior Marketing Coordinator,2.0,40000,Junior Marketing Coordinator
+38,Male,Master's,Senior IT Consultant,9.0,110000,Senior IT Consultant
+45,Female,PhD,Senior Product Designer,15.0,150000,Senior Product Designer
+28,Male,Bachelor's,Junior Business Development Associate,2.0,40000,Junior Business Development Associate
+35,Female,Bachelor's,Senior Marketing Analyst,8.0,85000,Senior Marketing Analyst
+44,Male,Bachelor's,Senior Software Engineer,14.0,130000,Senior Software Engineer
+34,Female,Master's,Senior Financial Advisor,6.0,100000,Senior Financial Advisor
+35,Male,Bachelor's,Senior Project Coordinator,9.0,95000,Senior Project Coordinator
+50,Female,PhD,Director of Operations,22.0,180000,Director of Operations
+29,Male,Bachelor's,Junior Business Operations Analyst,1.5,35000,Junior Business Operations Analyst
+40,Female,Bachelor's,Senior Sales Representative,12.0,100000,Senior Sales Representative
+48,Male,Master's,Director of Marketing,19.0,170000,Director of Marketing
+31,Female,Bachelor's,Junior Social Media Specialist,3.0,45000,Junior Social Media Specialist
+33,Male,Bachelor's,Senior Product Development Manager,7.0,100000,Senior Product Development Manager
+42,Female,Master's,Senior Human Resources Manager,13.0,140000,Senior Human Resources Manager
+28,Male,Bachelor's,Junior Financial Analyst,2.0,40000,Junior Financial Analyst
+40,Female,Bachelor's,Senior Marketing Manager,11.0,105000,Senior Marketing Manager
+46,Male,PhD,Senior Data Scientist,18.0,160000,Senior Data Scientist
+33,Female,Bachelor's,Junior Operations Manager,5.0,70000,Junior Operations Manager
+37,Male,Master's,Senior Software Architect,9.0,120000,Senior Software Architect
+51,Female,Master's,Director of Human Resources,21.0,190000,Director of Human Resources
+30,Male,Bachelor's,Junior Marketing Specialist,3.0,45000,Junior Marketing Specialist
+43,Male,Bachelor's,Senior Project Manager,15.0,120000,Senior Project Manager
+27,Female,Master's,Junior Research Scientist,1.5,50000,Junior Research Scientist
+35,Male,Bachelor's,Senior Operations Analyst,8.0,85000,Senior Operations Analyst
+42,Female,PhD,Senior Marketing Manager,13.0,140000,Senior Marketing Manager
+32,Male,Bachelor's,Junior Sales Representative,3.0,45000,Junior Sales Representative
+37,Female,Bachelor's,Senior Financial Analyst,9.0,100000,Senior Financial Analyst
+45,Male,Master's,Senior Software Developer,16.0,140000,Senior Software Developer
+33,Female,Bachelor's,Junior Operations Analyst,5.0,70000,Junior Operations Analyst
+39,Male,Bachelor's,Senior Marketing Specialist,10.0,120000,Senior Marketing Specialist
+44,Female,PhD,Senior HR Manager,18.0,160000,Senior Human Resources Manager
+29,Male,Bachelor's,Junior Business Analyst,1.5,40000,Junior Business Analyst
+38,Female,Bachelor's,Senior Product Manager,10.0,120000,Senior Product Manager
+46,Male,PhD,Senior Data Analyst,19.0,150000,Senior Data Analyst
+34,Female,Bachelor's,Junior Marketing Analyst,6.0,70000,Junior Marketing Analyst
+36,Male,Bachelor's,Senior Operations Manager,8.0,95000,Senior Operations Manager
+49,Female,Master's,Director of Marketing,21.0,180000,Director of Marketing
+31,Male,Bachelor's,Junior Financial Analyst,3.0,50000,Junior Financial Analyst
+41,Female,Bachelor's,Senior Project Coordinator,11.0,95000,Senior Project Coordinator
+47,Male,Master's,Director of Operations,20.0,170000,Director of Operations
+37,Female,Bachelor's,Senior Financial Manager,10.0,120000,Senior Financial Manager
+31,Female,Bachelor's,Junior Marketing Coordinator,3.0,50000,Junior Marketing Coordinator
+42,Male,Bachelor's,Senior Operations Manager,12.0,110000,Senior Operations Manager
+29,Female,Bachelor's,Junior Sales Representative,1.5,40000,Junior Sales Representative
+36,Male,Bachelor's,Senior Marketing Specialist,8.0,95000,Senior Marketing Specialist
+44,Female,Master's,Senior HR Specialist,15.0,140000,Senior Human Resources Specialist
+33,Male,Bachelor's,Junior Operations Manager,4.0,60000,Junior Operations Manager
+39,Female,Bachelor's,Senior Marketing Coordinator,9.0,110000,Senior Marketing Coordinator
+45,Male,PhD,Senior Data Engineer,16.0,150000,Senior Data Engineer
+32,Female,Bachelor's,Junior Marketing Manager,4.0,60000,Junior Marketing Manager
+37,Male,Bachelor's,Senior Financial Analyst,8.0,90000,Senior Financial Analyst
+47,Female,Master's,Director of Marketing,20.0,180000,Director of Marketing
+30,Male,Bachelor's,Junior Business Analyst,2.0,40000,Junior Business Analyst
+38,Female,Bachelor's,Senior Project Manager,9.0,120000,Senior Project Manager
+46,Male,PhD,Senior Data Analyst,17.0,160000,Senior Data Analyst
+34,Female,Bachelor's,Junior Financial Analyst,5.0,70000,Junior Financial Analyst
+36,Male,Bachelor's,Senior Product Manager,8.0,95000,Senior Product Manager
+49,Female,Master's,Director of Operations,21.0,180000,Director of Operations
+31,Male,Bachelor's,Junior Operations Analyst,3.0,50000,Junior Operations Analyst
+47,Male,Master's,Director of Marketing,19.0,170000,Director of Marketing
+29,Female,Bachelor's,Junior Business Development Associate,1.5,35000,Junior Business Development Associate
+35,Male,Bachelor's,Senior Financial Manager,9.0,100000,Senior Financial Manager
+44,Female,PhD,Senior Product Designer,15.0,150000,Senior Product Designer
+33,Male,Bachelor's,Junior Business Analyst,4.0,60000,Junior Business Analyst
+44,Male,Bachelor's,Senior Software Engineer,13.0,130000,Senior Software Engineer
+32,Male,Bachelor's,Junior Product Manager,4.0,65000,Junior Product Manager
+38,Female,Bachelor's,Senior Business Analyst,10.0,110000,Senior Business Analyst
+49,Male,PhD,Director of Operations,21.0,180000,Director of Operations
+29,Female,Bachelor's,Junior Marketing Specialist,2.0,40000,Junior Marketing Specialist
+35,Male,Bachelor's,Senior Business Development Manager,7.0,90000,Senior Business Development Manager
+45,Female,Master's,Senior HR Manager,14.0,140000,Senior Human Resources Manager
+33,Male,Bachelor's,Junior Financial Analyst,4.0,60000,Junior Financial Analyst
+40,Female,Bachelor's,Senior Marketing Manager,12.0,130000,Senior Marketing Manager
+44,Male,PhD,Senior Data Scientist,16.0,160000,Senior Data Scientist
+30,Female,Bachelor's,Junior Operations Coordinator,2.0,40000,Junior Operations Coordinator
+37,Male,Bachelor's,Senior Marketing Analyst,9.0,100000,Senior Marketing Analyst
+48,Female,Master's,Director of HR,20.0,180000,Director of Human Resources
+31,Male,Bachelor's,Junior Project Manager,3.0,55000,Junior Project Manager
+38,Female,Bachelor's,Senior Operations Coordinator,9.0,120000,Senior Operations Coordinator
+33,Female,Bachelor's,Junior Marketing Manager,5.0,70000,Junior Marketing Manager
+36,Male,Bachelor's,Senior Business Analyst,8.0,95000,Senior Business Analyst
+42,Female,Bachelor's,Senior Project Manager,12.0,120000,Senior Project Manager
+34,Female,Master's,Senior Financial Advisor,6.0,80000,Senior Financial Advisor
+30,Female,Bachelor's,Junior HR Coordinator,2.0,40000,Junior Human Resources Coordinator
+37,Male,Bachelor's,Senior Business Development Manager,10.0,120000,Senior Business Development Manager
+45,Female,Master's,Senior Marketing Manager,16.0,160000,Senior Marketing Manager
+32,Male,Bachelor's,Junior Financial Advisor,4.0,65000,Junior Financial Advisor
+39,Female,Bachelor's,Senior Project Manager,12.0,130000,Senior Project Manager
+47,Male,PhD,Director of Engineering,20.0,180000,Director of Engineering
+29,Female,Bachelor's,Junior Marketing Analyst,2.0,40000,Junior Marketing Analyst
+36,Male,Bachelor's,Senior Operations Manager,9.0,100000,Senior Operations Manager
+43,Female,PhD,Senior Data Scientist,15.0,150000,Senior Data Scientist
+32,Male,Bachelor's,Junior Marketing Coordinator,3.0,55000,Junior Marketing Coordinator
+48,Male,Master's,Director of Marketing,21.0,180000,Director of Marketing
+31,Female,Bachelor's,Junior Business Development Associate,3.0,50000,Junior Business Development Associate
+40,Male,Bachelor's,Senior Financial Analyst,12.0,130000,Senior Financial Analyst
+45,Female,PhD,Senior UX Designer,16.0,160000,Senior UX Designer
+33,Male,Bachelor's,Junior Product Manager,4.0,60000,Junior Product Manager
+36,Female,Bachelor's,Senior Marketing Manager,8.0,95000,Senior Marketing Manager
+47,Male,Master's,Director of Operations,19.0,170000,Director of Operations
+29,Female,Bachelor's,Junior Project Manager,2.0,40000,Junior Project Manager
+34,Male,Bachelor's,Senior Operations Coordinator,7.0,90000,Senior Operations Coordinator
+44,Female,PhD,Senior Business Analyst,15.0,150000,Senior Business Analyst
+33,Male,Bachelor's,Junior Marketing Specialist,5.0,70000,Junior Marketing Specialist
+35,Male,Bachelor's,Senior Financial Manager,8.0,90000,Senior Financial Manager
+43,Male,Master's,Director of Marketing,18.0,170000,Director of Marketing
+31,Female,Bachelor's,Junior Financial Analyst,3.0,50000,Junior Financial Analyst
+41,Male,Bachelor's,Senior Product Manager,14.0,150000,Senior Product Manager
+44,Female,PhD,Senior Data Engineer,16.0,160000,Senior Data Engineer
+45,Male,Master's,Director of Engineering,19.0,180000,Director of Engineering
+28,Female,Bachelor's,Junior Operations Manager,1.0,35000,Junior Operations Manager
+36,Male,Bachelor's,Senior Business Development Manager,8.0,110000,Senior Business Development Manager
+44,Female,PhD,Senior Data Scientist,16.0,160000,Senior Data Scientist
+31,Male,Bachelor's,Junior Marketing Coordinator,3.0,55000,Junior Marketing Coordinator
+35,Female,Bachelor's,Senior Financial Manager,8.0,90000,Senior Financial Manager
+43,Male,Master's,Director of Operations,19.0,170000,Director of Operations

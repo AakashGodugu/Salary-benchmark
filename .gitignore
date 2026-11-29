@@ -13,15 +13,17 @@ __pycache__/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Datasets and spreadsheets (college GitHub rule: do not push raw/large CSVs)
+# Datasets and spreadsheets (raw dataset excluded; cleaned benchmark data & report tables tracked for app)
 *.csv
+!data/processed/cleaned_salary_data.csv
 !reports/tables/*.csv
 *.xlsx
 *.zip
 
-# Model artifacts (excluded by default; revisit if deploying via Streamlit Cloud)
+# Model artifacts (trained model pipeline tracked for Streamlit Cloud deployment)
 *.pkl
 *.joblib
+!models/best_salary_model.joblib
 
 # OS / IDE metadata
 .DS_Store

@@ -1,46 +1,3 @@
-"""Feature Engineering for Salary Benchmarking Project.
-
-This module extracts, transforms, and encodes predictors for salary regression.
-It builds *three* named feature sets that offer different trade-offs between
-expressiveness and interpretability, and wraps every set in a reusable
-scikit-learn Pipeline so that the same transformations can be applied
-consistently to training, validation, and future unseen data.
-
-Feature sets
-------------
-set_A : "Core Numerical"
-    Features : Years of Experience (dropped Age — see multicollinearity note),
-               Education_Rank (ordinal), Seniority_Rank (ordinal from job title).
-    Rationale : Minimal, interpretable, low-multicollinearity baseline.
-
-set_B : "Full Numerical + Gender"
-    Features : set_A + Gender (binary) + Age (kept deliberately for context,
-               but VIF is documented).
-    Rationale : Richer for regression; models handle the collinearity better
-               than humans assume, and Age carries residual salary signal even
-               after controlling for experience.
-
-set_C : "High-Cardinality with Job Title OHE"
-    Features : set_B + Job_Title_Standardized (one-hot encoded, top-N capped).
-    Rationale : Captures role-specific salary variation; more features, more
-               risk of overfitting on 324 rows — explicitly flagged.
-
-Multicollinearity policy
-------------------------
-Age and Years of Experience are highly correlated (r = 0.979, VIF ≈ 24).
-*Neither is automatically dropped.*  Instead:
-  - set_A retains only Years of Experience (the stronger correlate with Salary
-    at r = 0.925 vs 0.917 for Age; more directly captures labour-market value).
-  - set_B retains both, with VIF documented so the model developer can decide.
-  - Ridge regression (used in Phase 6) is robust to collinearity; plain OLS is not.
-
-Target leakage prevention
---------------------------
-Salary is never included in any feature matrix built here.  Every pipeline
-function accepts a DataFrame and returns X (features) and y (target) separately.
-Tests assert that 'Salary' is never a column in X.
-"""
-
 from __future__ import annotations
 
 import re
@@ -75,22 +32,12 @@ TABLES_DIR = PROJECT_ROOT / "reports" / "tables"
 
 TARGET_COLUMN = "Salary"
 
-# ------------------------------------------------------------------
-# Education ordinal mapping  (Bachelor's=1, Master's=2, PhD=3)
-# ------------------------------------------------------------------
 EDUCATION_RANK_MAP: dict[str, int] = {
     "Bachelor's": 1,
     "Master's": 2,
     "PhD": 3,
 }
 
-# ------------------------------------------------------------------
-# Seniority extraction from job title
-# ------------------------------------------------------------------
-# Each regex pattern maps to a numeric rank.
-# Patterns are checked in order; the *first* match wins.
-# Rank scale: 1=Junior/Entry, 2=Mid, 3=Senior, 4=Manager/Lead,
-#             5=Director, 6=Chief/President/VP
 SENIORITY_PATTERNS: list[tuple[re.Pattern[str], int, str]] = [
     (re.compile(r"\bchief\b|\bpresident\b|\bvp\b", re.I), 6, "Executive"),
     (re.compile(r"\bdirector\b", re.I),                   5, "Director"),
@@ -98,21 +45,10 @@ SENIORITY_PATTERNS: list[tuple[re.Pattern[str], int, str]] = [
     (re.compile(r"\bsenior\b|\bsr\.?\b|\bprincipal\b", re.I), 3, "Senior"),
     (re.compile(r"\bjunior\b|\bjr\.?\b|\bassociate\b|\bintern\b", re.I), 1, "Junior"),
 ]
-SENIORITY_DEFAULT_RANK = 2  # "Mid-level" if no keyword found
+SENIORITY_DEFAULT_RANK = 2
 SENIORITY_DEFAULT_LABEL = "Mid-level"
 
-
 def extract_seniority(job_title: str) -> tuple[int, str]:
-    """Return (seniority_rank, seniority_label) for a job title string.
-
-    How it works (viva explanation):
-    - We scan the job title text for keywords like 'junior', 'senior',
-      'manager', 'director', 'chief'.
-    - Each keyword is associated with a numeric rank (1–6).
-    - If no keyword matches, we assume a mid-level position (rank 2).
-    - This converts unstructured text into an ordered number that regression
-      models can use directly.
-    """
     if not isinstance(job_title, str) or not job_title.strip():
         return SENIORITY_DEFAULT_RANK, SENIORITY_DEFAULT_LABEL
     for pattern, rank, label in SENIORITY_PATTERNS:
@@ -120,79 +56,31 @@ def extract_seniority(job_title: str) -> tuple[int, str]:
             return rank, label
     return SENIORITY_DEFAULT_RANK, SENIORITY_DEFAULT_LABEL
 
-
 def add_derived_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Add engineered columns to a copy of df (never modifies in place).
-
-    New columns added:
-    - Education_Rank     : int (1=Bachelor's, 2=Master's, 3=PhD)
-    - Seniority_Rank     : int (1=Junior … 6=Executive)
-    - Seniority_Label    : str label for the rank
-    - Experience_Squared : float (Years of Experience²) — captures diminishing returns
-    - Exp_x_Edu          : float (Years of Experience × Education_Rank) interaction term
-
-    Viva explanation:
-    'Experience_Squared' lets a polynomial regression model capture the fact
-    that an extra year of experience early in a career (say year 2 → 3) is
-    worth more than the same extra year late in a career (year 22 → 23).
-    'Exp_x_Edu' is an *interaction term*: it lets the model learn that
-    the salary return per year of experience may differ by education level.
-    """
     df = df.copy()
 
-    # Ordered education rank
     df["Education_Rank"] = df["Education Level"].map(EDUCATION_RANK_MAP)
 
-    # Seniority from job title
     seniority = df["Job_Title_Standardized"].apply(extract_seniority)
     df["Seniority_Rank"] = seniority.apply(lambda t: t[0])
     df["Seniority_Label"] = seniority.apply(lambda t: t[1])
 
-    # Polynomial and interaction terms
     df["Experience_Squared"] = df["Years of Experience"] ** 2
     df["Exp_x_Edu"] = df["Years of Experience"] * df["Education_Rank"]
 
     return df
 
-
-# ------------------------------------------------------------------
-# Top-N capping for high-cardinality Job Title OHE
-# ------------------------------------------------------------------
-TOP_N_JOB_TITLES = 20   # titles outside top-N → "Other"
-
+TOP_N_JOB_TITLES = 20
 
 def cap_job_title(
     series: pd.Series, top_n: int = TOP_N_JOB_TITLES, top_titles: list[str] | None = None
 ) -> pd.Series:
-    """Replace infrequent job titles with 'Other' to control OHE width.
-
-    Parameters
-    ----------
-    series     : Job_Title_Standardized column.
-    top_n      : How many unique titles to keep.  Ignored when top_titles given.
-    top_titles : Explicit list from training set (use this on validation/test to
-                 avoid introducing new categories).
-
-    Viva explanation:
-    One-hot encoding creates one binary column per unique category.  With 170
-    unique job titles and only 324 rows, that is 170 columns — more features
-    than are safely justified by the data.  Keeping only the top-20 most common
-    titles and collapsing the rest into 'Other' reduces the matrix to 21 columns,
-    limiting overfitting and sparse columns.
-    """
     if top_titles is None:
         top_titles = series.value_counts().head(top_n).index.tolist()
     return series.where(series.isin(top_titles), other="Other"), top_titles
 
-
-# ------------------------------------------------------------------
-# scikit-learn ColumnTransformer builders for each feature set
-# ------------------------------------------------------------------
-
 def _gender_binary_encode(df: pd.DataFrame) -> pd.Series:
-    """Encode Gender as binary int: Male=1, Female=0, unknown=0."""
     return df["Gender"].map({"Male": 1, "Female": 0}).fillna(0).astype(int)
-
 
 def _build_num_pipeline(
     df_train: pd.DataFrame, num_features: list[str], set_name: str, notes: str
@@ -216,9 +104,7 @@ def _build_num_pipeline(
         "notes": notes,
     }
 
-
 def build_pipeline_set_A(df_train: pd.DataFrame) -> dict[str, Any]:
-    """Feature Set A — Core Numerical (low collinearity, high interpretability)."""
     return _build_num_pipeline(
         df_train,
         ["Years of Experience", "Education_Rank", "Seniority_Rank", "Experience_Squared", "Exp_x_Edu"],
@@ -226,9 +112,7 @@ def build_pipeline_set_A(df_train: pd.DataFrame) -> dict[str, Any]:
         "Age excluded: r(Age, Exp)=0.979 (near-perfect collinearity). Years of Experience retained: slightly stronger r with Salary (0.925 vs 0.917). Polynomial and interaction terms added to capture non-linearity.",
     )
 
-
 def build_pipeline_set_B(df_train: pd.DataFrame) -> dict[str, Any]:
-    """Feature Set B — Full Numerical + Gender (richer, documented multicollinearity)."""
     return _build_num_pipeline(
         df_train,
         ["Years of Experience", "Age", "Education_Rank", "Seniority_Rank", "Experience_Squared", "Exp_x_Edu", "Gender_Binary"],
@@ -236,29 +120,14 @@ def build_pipeline_set_B(df_train: pd.DataFrame) -> dict[str, Any]:
         "Age retained alongside Experience. VIF(Age) ≈ 24, VIF(Exp) ≈ 24. Acceptable for Ridge/RF/GBM; use with caution for plain OLS. Gender encoded as binary (Male=1, Female=0).",
     )
 
-
 def build_pipeline_set_C(
     df_train: pd.DataFrame,
     top_n_titles: int = TOP_N_JOB_TITLES,
     _top_titles: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Feature Set C — Set B + Job Title OHE (maximum expressiveness, overfitting risk).
-
-    Job_Title_Standardized is one-hot encoded after capping infrequent titles
-    at 'Other'.  Only titles seen in the *training* set are retained at inference
-    time (handle_unknown='ignore' in OneHotEncoder prevents crashes on new titles).
-
-    Viva note:
-    Set C has the most features and the most potential to capture role-specific
-    salary differences (e.g., 'Data Scientist' vs. 'HR Manager').  However, with
-    324 rows and potentially 20+ OHE columns, overfitting is a real risk.
-    Cross-validation scores (computed in Phase 6) will reveal whether the extra
-    features actually help generalisation.
-    """
     df_feat = add_derived_features(df_train)
     df_feat["Gender_Binary"] = _gender_binary_encode(df_feat)
 
-    # Cap job titles
     df_feat["Job_Title_Capped"], top_titles = cap_job_title(
         df_feat["Job_Title_Standardized"], top_n=top_n_titles, top_titles=_top_titles
     )
@@ -291,7 +160,6 @@ def build_pipeline_set_C(
     pipeline = Pipeline([("preprocessor", preprocessor)])
     X_transformed = pipeline.fit_transform(X)
 
-    # Recover OHE feature names
     ohe_names = list(
         pipeline.named_steps["preprocessor"]
         .named_transformers_["ohe"]
@@ -315,24 +183,7 @@ def build_pipeline_set_C(
         ),
     }
 
-
-# ------------------------------------------------------------------
-# VIF (Variance Inflation Factor) calculation
-# ------------------------------------------------------------------
-
 def compute_vif(df_feat: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
-    """Compute Variance Inflation Factor for each numerical column.
-
-    VIF measures how much the variance of a regression coefficient is inflated
-    due to collinearity with other predictors.
-      VIF = 1       → no collinearity
-      VIF = 1–5     → moderate (acceptable)
-      VIF > 10      → high collinearity (problematic for OLS interpretation)
-      VIF > 100     → near-perfect collinearity (Age vs Experience here ≈ 24)
-
-    Formula: VIF_i = 1 / (1 - R²_i), where R²_i is from regressing feature i
-    on all other features.
-    """
     from sklearn.linear_model import LinearRegression
 
     rows = []
@@ -349,15 +200,9 @@ def compute_vif(df_feat: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
         rows.append({"Feature": col, "VIF": round(vif, 2)})
     return pd.DataFrame(rows)
 
-
-# ------------------------------------------------------------------
-# Feature summary report
-# ------------------------------------------------------------------
-
 def build_feature_summary(
     results_A: dict, results_B: dict, results_C: dict
 ) -> pd.DataFrame:
-    """Create a comparison table of the three feature sets."""
     rows = []
     for res in [results_A, results_B, results_C]:
         rows.append(
@@ -371,11 +216,6 @@ def build_feature_summary(
         )
     return pd.DataFrame(rows)
 
-
-# ------------------------------------------------------------------
-# Visualisations
-# ------------------------------------------------------------------
-
 def generate_feature_figures(
     df: pd.DataFrame,
     results_A: dict,
@@ -383,7 +223,6 @@ def generate_feature_figures(
     results_C: dict,
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Generate and save feature-engineering visualisation plots."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
 
@@ -392,7 +231,6 @@ def generate_feature_figures(
 
     sns.set_theme(style="whitegrid", context="notebook")
 
-    # --- Figure 11: Correlation heatmap of engineered features ---
     corr_cols = [
         "Years of Experience", "Age", "Education_Rank", "Seniority_Rank",
         "Experience_Squared", "Exp_x_Edu", "Gender_Binary", "Salary",
@@ -426,7 +264,6 @@ def generate_feature_figures(
     plt.close(fig)
     saved.append(p11)
 
-    # --- Figure 12: Seniority rank distribution by education level ---
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     seniority_order = ["Junior", "Mid-level", "Senior", "Manager/Lead", "Director", "Executive"]
@@ -460,7 +297,6 @@ def generate_feature_figures(
     plt.close(fig)
     saved.append(p12)
 
-    # --- Figure 13: Multicollinearity — Age vs Experience scatter + VIF bar ---
     vif_cols = ["Years of Experience", "Age", "Education_Rank", "Seniority_Rank",
                 "Experience_Squared", "Exp_x_Edu"]
     vif_df = compute_vif(df_feat, vif_cols)
@@ -496,7 +332,6 @@ def generate_feature_figures(
     plt.close(fig)
     saved.append(p13)
 
-    # --- Figure 14: Feature set comparison — number of features bar ---
     set_names = [
         "Set A\n(Core Num.)",
         "Set B\n(+Age +Gender)",
@@ -521,7 +356,6 @@ def generate_feature_figures(
     plt.close(fig)
     saved.append(p14)
 
-    # --- Figure 15: Interaction term — Exp × EduRank vs Salary ---
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     sc = axes[0].scatter(
@@ -562,49 +396,30 @@ def generate_feature_figures(
 
     return saved
 
-
-# ------------------------------------------------------------------
-# Main pipeline entry point
-# ------------------------------------------------------------------
-
 def run_feature_engineering_pipeline(
     cleaned_path: Path | str = PROCESSED_DATA_PATH,
     tables_dir: Path = TABLES_DIR,
     figures_dir: Path = FIGURES_DIR,
 ) -> dict[str, Any]:
-    """Run the complete feature-engineering pipeline and export artefacts.
-
-    Returns a dictionary containing the three built feature sets (A, B, C),
-    VIF table, feature summary, figures list, and the full enriched DataFrame
-    with all derived columns added.
-
-    This function is designed to be called from the notebook and from tests.
-    It never includes Salary in any returned X matrix.
-    """
     tables_dir.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(cleaned_path)
 
-    # Enrich with derived features (does not include Salary in features)
     df_feat = add_derived_features(df)
     df_feat["Gender_Binary"] = _gender_binary_encode(df_feat)
 
-    # Build all three feature sets
     results_A = build_pipeline_set_A(df)
     results_B = build_pipeline_set_B(df)
     results_C = build_pipeline_set_C(df)
 
-    # VIF table
     vif_cols = [
         "Years of Experience", "Age", "Education_Rank", "Seniority_Rank",
         "Experience_Squared", "Exp_x_Edu",
     ]
     vif_table = compute_vif(df_feat, vif_cols)
 
-    # Feature summary
     summary_table = build_feature_summary(results_A, results_B, results_C)
 
-    # Seniority distribution table
     seniority_order = ["Junior", "Mid-level", "Senior", "Manager/Lead", "Director", "Executive"]
     seniority_dist = (
         df_feat.groupby("Seniority_Label")
@@ -619,7 +434,6 @@ def run_feature_engineering_pipeline(
     seniority_dist["Mean_Salary"] = seniority_dist["Mean_Salary"].round(2)
     seniority_dist["Median_Salary"] = seniority_dist["Median_Salary"].round(2)
 
-    # Feature-target correlations
     corr_cols = [
         "Years of Experience", "Age", "Education_Rank", "Seniority_Rank",
         "Experience_Squared", "Exp_x_Edu", "Gender_Binary",
@@ -633,13 +447,11 @@ def run_feature_engineering_pipeline(
     )
     corr_target["Pearson_r_with_Salary"] = corr_target["Pearson_r_with_Salary"].round(4)
 
-    # Save tables
     vif_table.to_csv(tables_dir / "feature_vif_table.csv", index=False)
     summary_table.to_csv(tables_dir / "feature_set_summary.csv", index=False)
     seniority_dist.to_csv(tables_dir / "feature_seniority_distribution.csv", index=False)
     corr_target.to_csv(tables_dir / "feature_target_correlations.csv", index=False)
 
-    # Figures
     figures = generate_feature_figures(df, results_A, results_B, results_C, figures_dir)
 
     return {
@@ -653,7 +465,6 @@ def run_feature_engineering_pipeline(
         "corr_target": corr_target,
         "figures": figures,
     }
-
 
 if __name__ == "__main__":
     out = run_feature_engineering_pipeline()

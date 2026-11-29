@@ -1,5 +1,3 @@
-"""Automated tests for Phase 4 ANOVA, assumptions, post-hoc tests, and effect sizes."""
-
 import numpy as np
 import pytest
 
@@ -14,7 +12,6 @@ from src.statistical_analysis import (
     run_welch_anova,
 )
 
-
 def test_anova_datasets_and_descriptives() -> None:
     primary_df, sensitivity_df = load_analysis_datasets()
     assert len(primary_df) == 324
@@ -25,7 +22,6 @@ def test_anova_datasets_and_descriptives() -> None:
     assert desc["N"].sum() == 324
     assert (desc["CI_95_Low"] < desc["Mean"]).all()
     assert (desc["Mean"] < desc["CI_95_High"]).all()
-
 
 def test_anova_welch_kruskal_and_effect_sizes() -> None:
     primary_df, _ = load_analysis_datasets()
@@ -43,7 +39,6 @@ def test_anova_welch_kruskal_and_effect_sizes() -> None:
     assert kruskal["p_value"] < 0.001
     assert 0.0 < kruskal["epsilon_squared"] < 1.0
     assert len(assumptions["assumptions_table"]) == 6
-
 
 def test_posthoc_tukey_and_games_howell() -> None:
     primary_df, _ = load_analysis_datasets()

@@ -1,10 +1,3 @@
-"""Exploratory Data Analysis (EDA) module.
-
-Computes univariate, bivariate, and multivariate statistics and exports
-publication-ready Matplotlib/Seaborn figures to reports/figures/ and summary
-tables to reports/tables/.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -35,25 +28,19 @@ EDU_PALETTE = {
     "PhD": "#8957e5",
 }
 
-
 def _currency_formatter(x: float, _pos: int) -> str:
     return f"${x:,.0f}"
 
-
 def load_cleaned_data(path: Path | str = PROCESSED_DATA_PATH) -> pd.DataFrame:
-    """Load cleaned dataset and enforce categorical ordering on Education Level."""
     df = pd.read_csv(path)
     df["Education Level"] = pd.Categorical(
         df["Education Level"], categories=EDUCATION_ORDER, ordered=True
     )
     return df
 
-
 def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[str, pd.DataFrame]:
-    """Compute and export summary EDA tables including deduplication sensitivity."""
     tables_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Overall numeric summary
     num_cols = ["Age", "Years of Experience", "Salary"]
     summary = df[num_cols].describe().T
     summary["median"] = df[num_cols].median()
@@ -61,7 +48,6 @@ def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[
     summary["iqr"] = summary["75%"] - summary["25%"]
     summary.to_csv(tables_dir / "eda_summary_stats.csv")
 
-    # 2. Education-level summary
     edu_summary = (
         df.groupby("Education Level", observed=False)["Salary"]
         .agg(["count", "mean", "median", "std", "min", "max"])
@@ -69,7 +55,6 @@ def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[
     )
     edu_summary.to_csv(tables_dir / "eda_by_education.csv", index=False)
 
-    # 3. Gender summary
     gender_summary = (
         df.groupby("Gender")["Salary"]
         .agg(["count", "mean", "median", "std", "min", "max"])
@@ -77,7 +62,6 @@ def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[
     )
     gender_summary.to_csv(tables_dir / "eda_by_gender.csv", index=False)
 
-    # 4. Top 15 standardized job titles
     title_col = (
         "Job_Title_Standardized"
         if "Job_Title_Standardized" in df.columns
@@ -92,13 +76,11 @@ def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[
     )
     top_titles.to_csv(tables_dir / "eda_top_job_titles.csv", index=False)
 
-    # 5. Correlation matrix (including ordinal education rank)
     corr_df = df[["Age", "Years of Experience", "Salary"]].copy()
     corr_df["Education_Rank"] = df["Education Level"].cat.codes + 1
     corr_matrix = corr_df.corr(method="pearson")
     corr_matrix.to_csv(tables_dir / "eda_correlation_matrix.csv")
 
-    # 6. Sensitivity comparison: deduplicated (n=324) vs non-deduplicated (n=372)
     raw_df = load_raw_data()
     full_valid_df, _ = clean_salary_data(
         raw_df, fix_low_salary=True, drop_duplicates=False
@@ -132,13 +114,10 @@ def compute_eda_tables(df: pd.DataFrame, tables_dir: Path = TABLES_DIR) -> dict[
         "sensitivity": sensitivity_df,
     }
 
-
 def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> list[Path]:
-    """Generate and save all required univariate, bivariate, and multivariate EDA plots."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     saved_paths: list[Path] = []
 
-    # 1. Univariate distributions (Histograms + Count plots)
     fig, axes = plt.subplots(2, 3, figsize=(16, 9))
     sns.histplot(df["Age"], bins=15, kde=True, color="#1f6feb", ax=axes[0, 0])
     axes[0, 0].set_title("Age Distribution", fontweight="bold")
@@ -225,7 +204,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p1)
 
-    # 2. Box & Violin plots of Salary by Education Level
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
     sns.boxplot(
         data=df,
@@ -265,7 +243,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p2)
 
-    # 3. Salary vs Gender (Overall & by Education)
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
     sns.boxplot(
         data=df,
@@ -303,7 +280,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p3)
 
-    # 4. Top Job Titles Frequency & Average Salary Comparison
     title_col = (
         "Job_Title_Standardized"
         if "Job_Title_Standardized" in df.columns
@@ -335,7 +311,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p4)
 
-    # 5. Bivariate Scatter & Regression Plots (Salary vs Experience, Salary vs Age)
     fig, axes = plt.subplots(1, 2, figsize=(15, 5.5))
     sns.scatterplot(
         data=df,
@@ -382,7 +357,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p5)
 
-    # 6. Correlation Heatmap
     corr_df = df[["Age", "Years of Experience", "Salary"]].copy()
     corr_df["Education Rank (1-3)"] = df["Education Level"].cat.codes + 1
     corr = corr_df.corr()
@@ -406,7 +380,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(fig)
     saved_paths.append(p6)
 
-    # 7. Pair Plot of Numerical Variables
     pair_grid = sns.pairplot(
         df,
         vars=["Age", "Years of Experience", "Salary"],
@@ -427,7 +400,6 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
     plt.close(pair_grid.fig)
     saved_paths.append(p7)
 
-    # 8. Multivariate Salary Comparison (Experience Band x Education Level)
     temp_df = df.copy()
     temp_df["Experience_Band"] = pd.cut(
         temp_df["Years of Experience"],
@@ -461,14 +433,11 @@ def generate_eda_figures(df: pd.DataFrame, figures_dir: Path = FIGURES_DIR) -> l
 
     return saved_paths
 
-
 def run_eda_pipeline() -> tuple[dict[str, pd.DataFrame], list[Path]]:
-    """Run full EDA table and figure generation from cleaned dataset."""
     df = load_cleaned_data()
     tables = compute_eda_tables(df)
     figures = generate_eda_figures(df)
     return tables, figures
-
 
 if __name__ == "__main__":
     eda_tables, eda_figures = run_eda_pipeline()

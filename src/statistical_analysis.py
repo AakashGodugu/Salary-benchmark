@@ -1,11 +1,3 @@
-"""Statistical Hypothesis Testing (One-Way ANOVA & Non-Parametric Alternatives).
-
-Compares Salary across Education Level groups (Bachelor's, Master's, PhD) on
-both the cleaned primary dataset (n=324) and the non-deduplicated sensitivity
-dataset (n=373), including assumption diagnostics, Welch ANOVA, Kruskal-Wallis,
-Tukey HSD, Games-Howell post-hoc tests, and effect sizes (eta^2, omega^2, epsilon^2).
-"""
-
 from __future__ import annotations
 
 from itertools import combinations
@@ -41,15 +33,12 @@ EDU_PALETTE = {
     "PhD": "#8957e5",
 }
 
-
 def _currency_formatter(x: float, _pos: int) -> str:
     return f"${x:,.0f}"
-
 
 def load_analysis_datasets(
     cleaned_path: Path | str = PROCESSED_DATA_PATH,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load deduplicated primary cleaned data and non-deduplicated sensitivity data."""
     primary_df = pd.read_csv(cleaned_path)
     primary_df["Education Level"] = pd.Categorical(
         primary_df["Education Level"], categories=EDUCATION_ORDER, ordered=True
@@ -64,14 +53,12 @@ def load_analysis_datasets(
     )
     return primary_df, sensitivity_df
 
-
 def compute_group_descriptives(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> pd.DataFrame:
-    """Compute sample size, mean, SD, SE, 95% CI, median, IQR, min, and max per group."""
     rows: list[dict[str, Any]] = []
     for grp in EDUCATION_ORDER:
         vals = df.loc[df[group_col] == grp, target_col].dropna().to_numpy(dtype=float)
@@ -98,14 +85,12 @@ def compute_group_descriptives(
         )
     return pd.DataFrame(rows)
 
-
 def check_anova_assumptions(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Assess normality (Shapiro-Wilk) and variance homogeneity (Levene's test)."""
     group_arrays = [
         df.loc[df[group_col] == grp, target_col].dropna().to_numpy(dtype=float)
         for grp in EDUCATION_ORDER
@@ -123,7 +108,6 @@ def check_anova_assumptions(
             }
         )
 
-    # Pooled within-group ANOVA residuals: y_ij - group_mean_i
     residuals = np.concatenate([arr - np.mean(arr) for arr in group_arrays])
     res_w, res_p = stats.shapiro(residuals)
     shapiro_rows.append(
@@ -135,7 +119,6 @@ def check_anova_assumptions(
         }
     )
 
-    # Levene's test (median-centered Brown-Forsythe is robust to skewness)
     lev_med_stat, lev_med_p = stats.levene(*group_arrays, center="median")
     lev_mean_stat, lev_mean_p = stats.levene(*group_arrays, center="mean")
 
@@ -174,14 +157,12 @@ def check_anova_assumptions(
         ),
     }
 
-
 def run_one_way_anova(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Perform classic Fisher one-way ANOVA with SS/MS breakdown and eta^2 / omega^2."""
     groups = [
         df.loc[df[group_col] == grp, target_col].dropna().to_numpy(dtype=float)
         for grp in EDUCATION_ORDER
@@ -221,14 +202,12 @@ def run_one_way_anova(
         "reject_h0": bool(p_val < alpha),
     }
 
-
 def run_welch_anova(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Perform Welch's heteroscedastic one-way ANOVA for unequal group variances."""
     sub = df[[group_col, target_col]].dropna()
     res = anova_oneway(
         sub[target_col].to_numpy(dtype=float),
@@ -243,21 +222,12 @@ def run_welch_anova(
         "reject_h0": bool(res.pvalue < alpha),
     }
 
-
 def run_kruskal_wallis(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Perform Kruskal-Wallis H-test: a rank-based non-parametric test that compares
-    the distribution of salary ranks across groups without assuming normality or equal
-    variances.  It tests whether the rank distributions differ — not whether group means
-    or medians are specifically equal — making it the appropriate non-parametric
-    complement to ANOVA when assumptions are violated.
-    Effect size: epsilon-squared (ε²) measures the proportion of rank-variance explained
-    by group membership (analogous to η² for ranks).
-    """
     groups = [
         df.loc[df[group_col] == grp, target_col].dropna().to_numpy(dtype=float)
         for grp in EDUCATION_ORDER
@@ -274,14 +244,12 @@ def run_kruskal_wallis(
         "reject_h0": bool(p_val < alpha),
     }
 
-
 def run_tukey_hsd(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> pd.DataFrame:
-    """Perform Tukey HSD pairwise post-hoc comparisons (equal-variance benchmark)."""
     sub = df[[group_col, target_col]].dropna()
     tukey = pairwise_tukeyhsd(
         endog=sub[target_col].to_numpy(dtype=float),
@@ -304,23 +272,12 @@ def run_tukey_hsd(
     )
     return tukey_df
 
-
 def run_games_howell(
     df: pd.DataFrame,
     group_col: str = "Education Level",
     target_col: str = "Salary",
     alpha: float = 0.05,
 ) -> pd.DataFrame:
-    """Perform Games-Howell post-hoc pairwise test for unequal variances/sample sizes.
-
-    Each row reports the raw adjusted p-value (P_Adj) and a human-readable display
-    string (P_Adj_Display).  When P_Adj is below 0.001 it is displayed as '< 0.001'
-    instead of '0.000' or '0.0e+00', which would be numerically misleading given
-    floating-point underflow for very extreme p-values.
-    Effect size: Hedges' g (bias-corrected Cohen's d) measures the standardised
-    mean salary difference between each pair — interpreted as an *association* measure,
-    not a causal effect.
-    """
     group_data = {
         grp: df.loc[df[group_col] == grp, target_col].dropna().to_numpy(dtype=float)
         for grp in EDUCATION_ORDER
@@ -344,7 +301,6 @@ def run_games_howell(
         q_crit = float(stats.studentized_range.ppf(1.0 - alpha, k, df_welch))
         margin = q_crit * se_gh
 
-        # Hedges' g pairwise effect size
         pooled_sd = float(np.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2)))
         hedges_g = (diff / pooled_sd) * (1.0 - (3.0 / (4.0 * (n1 + n2) - 9.0)))
 
@@ -359,8 +315,6 @@ def run_games_howell(
                 "Welch_df": round(df_welch, 2),
                 "q_Statistic": round(q_stat, 4),
                 "P_Adj": p_adj,
-                # Display column: avoids misleading "0.000" for extreme p-values caused
-                # by floating-point underflow.  Values below 0.001 are shown as "< 0.001".
                 "P_Adj_Display": "< 0.001" if p_adj < 0.001 else f"{p_adj:.3f}",
                 "CI_95_Low": round(diff - margin, 2),
                 "CI_95_High": round(diff + margin, 2),
@@ -371,13 +325,11 @@ def run_games_howell(
 
     return pd.DataFrame(rows)
 
-
 def run_full_statistical_suite(
     df: pd.DataFrame,
     dataset_label: str = "Deduplicated (Primary, n=324)",
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Run descriptive stats, assumptions, ANOVA, Welch ANOVA, Kruskal-Wallis, and post-hocs."""
     descriptives = compute_group_descriptives(df, alpha=alpha)
     assumptions = check_anova_assumptions(df, alpha=alpha)
     anova = run_one_way_anova(df, alpha=alpha)
@@ -404,10 +356,6 @@ def run_full_statistical_suite(
                 "Statistic_Name": f"F_welch({welch['df_num']:.0f}, {welch['df_denom']:.2f})",
                 "Statistic": round(welch["f_welch"], 4),
                 "P_Value": welch["p_value"],
-                # Welch ANOVA does not produce its own native omega^2 estimate because
-                # it uses adjusted Welch degrees of freedom rather than a full SS
-                # decomposition.  The omega^2 from the standard (Fisher) ANOVA is
-                # reported here as an approximation / reference value only.
                 "Effect_Size_Name": "omega^2 (approx. from standard ANOVA — see note)",
                 "Effect_Size": f"{anova['omega_squared']:.4f}",
                 "Reject_H0_at_0.05": welch["reject_h0"],
@@ -437,24 +385,20 @@ def run_full_statistical_suite(
         "omnibus_table": omnibus_table,
     }
 
-
 def compare_dedup_vs_sensitivity(
     primary_results: dict[str, Any],
     sensitivity_results: dict[str, Any],
 ) -> pd.DataFrame:
-    """Create a side-by-side comparison table for deduplicated vs non-deduplicated tests."""
     return pd.concat(
         [primary_results["omnibus_table"], sensitivity_results["omnibus_table"]],
         ignore_index=True,
     )
-
 
 def generate_anova_figures(
     primary_df: pd.DataFrame,
     results: dict[str, Any],
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Export ANOVA visualization and assumption diagnostic plots to reports/figures/."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
 
@@ -463,7 +407,6 @@ def generate_anova_figures(
     anova = results["anova"]
     welch = results["welch"]
 
-    # Figure 09: Education group distributions, 95% CIs, and Games-Howell pairwise CIs
     fig, axes = plt.subplots(1, 3, figsize=(18, 5.5))
 
     sns.boxplot(
@@ -568,7 +511,6 @@ def generate_anova_figures(
     plt.close(fig)
     saved.append(p9)
 
-    # Figure 10: Assumption Diagnostics (Residual Histogram, Q-Q Plot, Spread vs Mean, Group SDs)
     residuals = results["assumptions"]["residuals"]
     fitted = primary_df["Education Level"].map(
         dict(zip(desc["Group"], desc["Mean"]))
@@ -590,7 +532,6 @@ def generate_anova_figures(
     axes[0, 1].set_ylabel("Ordered Residual Values (USD)")
     axes[0, 1].yaxis.set_major_formatter(mticker.FuncFormatter(_currency_formatter))
 
-    # Recompute exact residuals aligned with primary_df row order
     aligned_res = primary_df["Salary"].to_numpy(dtype=float) - fitted
     axes[1, 0].scatter(fitted, aligned_res, alpha=0.5, s=30, color="#8957e5")
     axes[1, 0].axhline(0, color="#d73a49", linestyle="--", linewidth=1.2)
@@ -638,12 +579,10 @@ def generate_anova_figures(
 
     return saved
 
-
 def run_statistical_pipeline(
     tables_dir: Path = TABLES_DIR,
     figures_dir: Path = FIGURES_DIR,
 ) -> dict[str, Any]:
-    """Run full ANOVA + sensitivity statistical pipeline and export tables & figures."""
     tables_dir.mkdir(parents=True, exist_ok=True)
     primary_df, sensitivity_df = load_analysis_datasets()
 
@@ -656,7 +595,6 @@ def run_statistical_pipeline(
     )
     comparison_df = compare_dedup_vs_sensitivity(primary_results, sensitivity_results)
 
-    # Save tables
     primary_results["descriptives"].to_csv(
         tables_dir / "anova_group_descriptives.csv", index=False
     )
@@ -683,7 +621,6 @@ def run_statistical_pipeline(
         "comparison": comparison_df,
         "figures": figures,
     }
-
 
 if __name__ == "__main__":
     out = run_statistical_pipeline()

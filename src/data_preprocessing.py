@@ -1,9 +1,3 @@
-"""Data understanding, validation, cleaning, and data-quality reporting module.
-
-Preserves the raw dataset untouched and writes the cleaned dataset to
-data/processed/cleaned_salary_data.csv along with structured audit logs.
-"""
-
 from __future__ import annotations
 
 import re
@@ -29,17 +23,13 @@ CORE_COLUMNS = [
     "Salary",
 ]
 
-
 def load_raw_data(path: Path | str = RAW_DATA_PATH) -> pd.DataFrame:
-    """Load the original raw salary CSV without modifying it."""
     csv_path = Path(path)
     if not csv_path.exists():
         raise FileNotFoundError(f"Raw dataset not found at: {csv_path}")
     return pd.read_csv(csv_path)
 
-
 def inspect_dataset(df: pd.DataFrame) -> dict[str, Any]:
-    """Compute programmatic data-quality and structural diagnostics."""
     non_null_df = df.dropna(how="all")
     empty_row_indices = df.index[df.isna().all(axis=1)].tolist()
     partial_null_count = int((df.isna().any(axis=1) & ~df.isna().all(axis=1)).sum())
@@ -90,9 +80,7 @@ def inspect_dataset(df: pd.DataFrame) -> dict[str, Any]:
         "iqr_summary": iqr_summary,
     }
 
-
 def standardize_education_value(value: Any) -> str:
-    """Standardize education labels to Bachelor's, Master's, or PhD."""
     text = str(value).strip()
     lower = text.lower().replace("’", "'")
     if "bachelor" in lower:
@@ -103,9 +91,7 @@ def standardize_education_value(value: Any) -> str:
         return "PhD"
     return text
 
-
 def standardize_job_title(title: Any) -> str:
-    """Expand common job-title abbreviations while preserving seniority levels."""
     text = re.sub(r"\s+", " ", str(title).strip())
     replacements = [
         (r"\bRep\b", "Representative"),
@@ -116,48 +102,31 @@ def standardize_job_title(title: Any) -> str:
         text = re.sub(pattern, replacement, text)
     return text
 
-
 def clean_salary_data(
     raw_df: pd.DataFrame,
     fix_low_salary: bool = True,
     drop_duplicates: bool = True,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Clean raw salary dataset with full audit logging.
-
-    Parameters
-    ----------
-    raw_df : pd.DataFrame
-        Original raw DataFrame (never mutated in place).
-    fix_low_salary : bool, default=True
-        If True, corrects Salary == 350 (matching an identical profile at 35000)
-        to 35000 before deduplication. If False, drops suspicious Salary < 10000.
-    drop_duplicates : bool, default=True
-        If True, drops exact duplicate rows across the 6 original columns.
-    """
     df = raw_df.copy()
     audit: dict[str, Any] = {
         "raw_rows": len(raw_df),
         "raw_cols": raw_df.shape[1],
     }
 
-    # 1. Remove completely empty rows (,,,,, in CSV)
     empty_mask = df.isna().all(axis=1)
     audit["dropped_empty_rows"] = int(empty_mask.sum())
     audit["empty_row_indices"] = df.index[empty_mask].tolist()
     df = df.loc[~empty_mask].copy()
 
-    # 2. Check and drop any remaining partial-null rows (none expected in this dataset)
     partial_null_mask = df.isna().any(axis=1)
     audit["dropped_partial_null_rows"] = int(partial_null_mask.sum())
     if audit["dropped_partial_null_rows"] > 0:
         df = df.loc[~partial_null_mask].copy()
 
-    # 3. Trim whitespace and standardize education/gender strings
     for col in ["Gender", "Education Level", "Job Title"]:
         df[col] = df[col].astype(str).str.strip()
     df["Education Level"] = df["Education Level"].apply(standardize_education_value)
 
-    # 4. Handle suspicious Salary == 350 (suspected missing-two-zeros data-entry error for 35000)
     low_salary_mask = df["Salary"] < 10000
     audit["suspicious_low_salary_rows_found"] = int(low_salary_mask.sum())
     audit["suspicious_low_salary_before"] = df.loc[low_salary_mask].to_dict(
@@ -172,7 +141,6 @@ def clean_salary_data(
     else:
         audit["low_salary_treatment"] = "None needed"
 
-    # 5. Remove exact duplicate rows across the 6 core columns to prevent ML leakage
     dup_count = int(df.duplicated(subset=CORE_COLUMNS, keep="first").sum())
     audit["exact_duplicates_after_low_salary_fix"] = dup_count
     if drop_duplicates:
@@ -181,14 +149,12 @@ def clean_salary_data(
     else:
         audit["duplicates_removed"] = 0
 
-    # 6. Create non-destructive standardized job title column
     df["Job_Title_Standardized"] = df["Job Title"].apply(standardize_job_title)
     audit["unique_raw_job_titles"] = int(df["Job Title"].nunique())
     audit["unique_standardized_job_titles"] = int(
         df["Job_Title_Standardized"].nunique()
     )
 
-    # 7. Validate domain rules & convert column types
     df["Age"] = df["Age"].astype("int64")
     df["Years of Experience"] = df["Years of Experience"].astype("float64")
     df["Salary"] = df["Salary"].astype("int64")
@@ -206,11 +172,9 @@ def clean_salary_data(
     audit["final_dtypes"] = {col: str(dtype) for col, dtype in df.dtypes.items()}
     return df, audit
 
-
 def build_data_quality_report(
     raw_df: pd.DataFrame, cleaned_df: pd.DataFrame, audit: dict[str, Any]
 ) -> pd.DataFrame:
-    """Create a structured Data-Quality Report summarizing issues and fixes."""
     diagnostics = inspect_dataset(raw_df)
     rows = [
         {
@@ -257,9 +221,7 @@ def build_data_quality_report(
     ]
     return pd.DataFrame(rows)
 
-
 def _df_to_markdown(df: pd.DataFrame) -> str:
-    """Format a DataFrame as a GitHub-flavored markdown table without extra deps."""
     headers = [str(c) for c in df.columns]
     lines = [
         "| " + " | ".join(headers) + " |",
@@ -270,14 +232,12 @@ def _df_to_markdown(df: pd.DataFrame) -> str:
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
-
 def run_cleaning_pipeline(
     raw_path: Path | str = RAW_DATA_PATH,
     output_path: Path | str = PROCESSED_DATA_PATH,
     report_csv_path: Path | str = QUALITY_TABLE_PATH,
     report_md_path: Path | str = QUALITY_MD_PATH,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """Execute end-to-end loading, cleaning, and saving of processed data and reports."""
     raw_df = load_raw_data(raw_path)
     cleaned_df, audit = clean_salary_data(raw_df, fix_low_salary=True, drop_duplicates=True)
     quality_df = build_data_quality_report(raw_df, cleaned_df, audit)
@@ -310,7 +270,6 @@ def run_cleaning_pipeline(
     rep_md.write_text("\n".join(md_lines), encoding="utf-8")
 
     return cleaned_df, quality_df, audit
-
 
 if __name__ == "__main__":
     cleaned, report, info = run_cleaning_pipeline()

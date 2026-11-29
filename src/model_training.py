@@ -1,17 +1,3 @@
-"""Regression Modeling & Evaluation for Salary Benchmarking Project.
-
-Implements leak-free scikit-learn Pipelines combining custom feature building,
-imputation, scaling, and regression models:
-  - Linear Regression (OLS)
-  - Ridge Regression (L2-regularized, handles Age/Experience multicollinearity)
-  - Random Forest Regressor
-  - Gradient Boosting Regressor
-
-Evaluates models using stratified train/test split (80/20) and 5-fold CV
-with MAE, RMSE, and R², checks overfitting (Train R² - Test R²), compares
-feature sets (A, B, C), and saves the best end-to-end pipeline to models/.
-"""
-
 from __future__ import annotations
 
 import json
@@ -63,14 +49,7 @@ RAW_INPUT_COLUMNS = [
     "Years of Experience",
 ]
 
-
 class SalaryFeatureBuilder(BaseEstimator, TransformerMixin):
-    """Leak-free transformer converting raw input columns into engineered features.
-
-    Learns top-N job titles strictly from the training fold during fit().
-    Handles missing values, unstandardized job titles/education strings,
-    and unseen categories cleanly during transform().
-    """
 
     def __init__(self, feature_set: str = "set_B", top_n_titles: int = TOP_N_JOB_TITLES):
         if feature_set not in {"set_A", "set_B", "set_C"}:
@@ -104,7 +83,7 @@ class SalaryFeatureBuilder(BaseEstimator, TransformerMixin):
                 "Exp_x_Edu",
                 "Gender_Binary",
             ]
-        else:  # set_C
+        else:
             top = getattr(self, "top_titles_", [])
             df["Job_Title_Capped"] = df["Job_Title_Standardized"].where(
                 df["Job_Title_Standardized"].isin(top), other="Other"
@@ -124,7 +103,6 @@ class SalaryFeatureBuilder(BaseEstimator, TransformerMixin):
     @staticmethod
     def _prepare_base(X: pd.DataFrame) -> pd.DataFrame:
         df = X.copy()
-        # Standardize Job Title (support either Job_Title_Standardized or Job Title)
         if "Job_Title_Standardized" in df.columns:
             jt = df["Job_Title_Standardized"].fillna("Unknown").astype(str)
         elif "Job Title" in df.columns:
@@ -133,35 +111,28 @@ class SalaryFeatureBuilder(BaseEstimator, TransformerMixin):
             jt = pd.Series(["Unknown"] * len(df), index=df.index)
         df["Job_Title_Standardized"] = jt
 
-        # Education Rank (default to Bachelor's=1 if missing/unknown)
         edu_clean = df["Education Level"].apply(standardize_education_value)
         df["Education_Rank"] = edu_clean.map(EDUCATION_RANK_MAP).fillna(1).astype(float)
 
-        # Numeric Age and Years of Experience (coerced to float; SimpleImputer handles NaN)
         df["Years of Experience"] = pd.to_numeric(df["Years of Experience"], errors="coerce")
         df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
 
-        # Seniority Rank from Job Title
         df["Seniority_Rank"] = df["Job_Title_Standardized"].apply(
             lambda t: extract_seniority(t)[0]
         ).astype(float)
 
-        # Polynomial and interaction terms (propagate NaN safely for imputer)
         df["Experience_Squared"] = df["Years of Experience"] ** 2
         df["Exp_x_Edu"] = df["Years of Experience"] * df["Education_Rank"]
 
-        # Gender binary (Male=1, Female=0, unknown=0)
         gender_norm = df["Gender"].astype(str).str.strip().str.lower()
         df["Gender_Binary"] = np.where(gender_norm == "male", 1.0, 0.0)
         return df
-
 
 def build_regression_pipeline(
     estimator: Any,
     feature_set: str = "set_B",
     top_n_titles: int = TOP_N_JOB_TITLES,
 ) -> Pipeline:
-    """Build a full leak-free Pipeline from raw columns to Salary prediction."""
     if feature_set == "set_A":
         num_cols = [
             "Years of Experience",
@@ -221,9 +192,7 @@ def build_regression_pipeline(
         ]
     )
 
-
 def get_candidate_models() -> dict[str, Any]:
-    """Return the four candidate regression estimators."""
     return {
         "Linear Regression": LinearRegression(),
         "Ridge Regression": Ridge(alpha=10.0),
@@ -235,14 +204,12 @@ def get_candidate_models() -> dict[str, Any]:
         ),
     }
 
-
 def evaluate_models(
     df: pd.DataFrame,
     feature_set: str = "set_B",
     test_size: float = 0.2,
     random_state: int = 42,
 ) -> dict[str, Any]:
-    """Train and evaluate all candidate models with stratified split + 5-fold CV."""
     X_raw = df[RAW_INPUT_COLUMNS].copy()
     y = df["Salary"].to_numpy(dtype=float)
 
@@ -318,9 +285,7 @@ def evaluate_models(
         "y_test": y_test,
     }
 
-
 def compare_feature_sets(df: pd.DataFrame, random_state: int = 42) -> pd.DataFrame:
-    """Compare Ridge and Random Forest across Feature Sets A, B, and C."""
     rows: list[dict[str, Any]] = []
     for fset in ["set_A", "set_B", "set_C"]:
         eval_res = evaluate_models(df, feature_set=fset, random_state=random_state)
@@ -340,13 +305,11 @@ def compare_feature_sets(df: pd.DataFrame, random_state: int = 42) -> pd.DataFra
         by=["CV_R2_Mean", "Test_R2"], ascending=[False, False]
     ).reset_index(drop=True)
 
-
 def generate_modeling_figures(
     df: pd.DataFrame,
     eval_res: dict[str, Any],
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Generate regression evaluation and curve-fitting plots."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
     sns.set_theme(style="whitegrid", context="notebook")
@@ -356,7 +319,6 @@ def generate_modeling_figures(
     y_test = eval_res["y_test"]
     y_test_pred = eval_res["predictions"][best_name]["y_test_pred"]
 
-    # Figure 16: Model comparison (CV R2, Test R2, Test RMSE)
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
     x = np.arange(len(comp))
     w = 0.35
@@ -384,7 +346,6 @@ def generate_modeling_figures(
     plt.close(fig)
     saved.append(p16)
 
-    # Figure 17: Actual vs Predicted on Test Set (Best Model)
     fig, ax = plt.subplots(figsize=(7.5, 6))
     ax.scatter(y_test, y_test_pred, alpha=0.75, s=45, color="#1f6feb", edgecolors="white")
     lims = [min(y_test.min(), y_test_pred.min()) * 0.9, max(y_test.max(), y_test_pred.max()) * 1.05]
@@ -403,7 +364,6 @@ def generate_modeling_figures(
     plt.close(fig)
     saved.append(p17)
 
-    # Figure 18: Residual diagnostics on Test Set
     residuals = y_test - y_test_pred
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
     axes[0].scatter(y_test_pred, residuals, alpha=0.7, s=40, color="#8957e5", edgecolors="white")
@@ -427,7 +387,6 @@ def generate_modeling_figures(
     plt.close(fig)
     saved.append(p18)
 
-    # Figure 19: Fitted Experience-Salary Benchmark Curves by Education Level
     best_pipe = eval_res["best_pipeline"]
     exp_grid = np.linspace(0, 25, 60)
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -460,14 +419,12 @@ def generate_modeling_figures(
 
     return saved
 
-
 def run_modeling_pipeline(
     cleaned_path: Path | str = PROCESSED_DATA_PATH,
     models_dir: Path = MODELS_DIR,
     tables_dir: Path = TABLES_DIR,
     figures_dir: Path = FIGURES_DIR,
 ) -> dict[str, Any]:
-    """Run full Phase 6 modeling pipeline, save best pipeline, tables, and figures."""
     models_dir.mkdir(parents=True, exist_ok=True)
     tables_dir.mkdir(parents=True, exist_ok=True)
 
@@ -481,7 +438,6 @@ def run_modeling_pipeline(
     best_name = eval_res["best_model_name"]
     best_pipe = eval_res["best_pipeline"]
 
-    # Save best model pipeline & metadata
     model_path = models_dir / "best_salary_model.joblib"
     joblib.dump(best_pipe, model_path)
 
@@ -516,7 +472,6 @@ def run_modeling_pipeline(
         "metadata_path": metadata_path,
         "figures": figures,
     }
-
 
 if __name__ == "__main__":
     out = run_modeling_pipeline()

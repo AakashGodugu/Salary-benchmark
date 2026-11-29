@@ -1,5 +1,3 @@
-"""Automated tests for prediction helpers and Streamlit app importability."""
-
 from __future__ import annotations
 
 import importlib.util
@@ -13,7 +11,6 @@ from src.salary_prediction import (
     predict_salary,
     validate_user_inputs,
 )
-
 
 def test_load_model_and_predict_valid():
     model, meta = load_model_and_metadata()
@@ -29,14 +26,13 @@ def test_load_model_and_predict_valid():
     assert isinstance(pred, float)
     assert 20000 <= pred <= 300000
 
-
 def test_input_validation_rejects_bad_inputs():
     errs = validate_user_inputs(
         age=20,
         gender="Male",
         education_level="Master's",
         job_title="Analyst",
-        years_of_experience=15.0,  # impossible for age 20
+        years_of_experience=15.0,
     )
     assert len(errs) >= 1
 
@@ -44,12 +40,10 @@ def test_input_validation_rejects_bad_inputs():
     with pytest.raises(ValueError):
         predict_salary(model, 20, "Male", "Master's", "", 15.0)
 
-
 def test_benchmark_data_loads():
     df = load_cleaned_benchmark_data()
     assert len(df) == 324
     assert "Salary" in df.columns
-
 
 def test_streamlit_app_renders_without_errors():
     from streamlit.testing.v1 import AppTest
@@ -58,5 +52,3 @@ def test_streamlit_app_renders_without_errors():
     at = AppTest.from_file(str(app_path), default_timeout=30).run()
     assert not at.exception, f"Streamlit AppTest raised: {at.exception}"
     assert len(at.metric) >= 3
-
-

@@ -1,5 +1,3 @@
-"""Prediction and validation helpers for the Salary Benchmarking Streamlit App."""
-
 from __future__ import annotations
 
 import json
@@ -12,12 +10,10 @@ import pandas as pd
 from src.data_preprocessing import PROCESSED_DATA_PATH, standardize_education_value
 from src.model_training import BEST_MODEL_PATH, MODEL_METADATA_PATH
 
-
 def load_model_and_metadata(
     model_path: Path = BEST_MODEL_PATH,
     metadata_path: Path = MODEL_METADATA_PATH,
 ) -> tuple[Any, dict[str, Any]]:
-    """Load the saved sklearn Pipeline and its JSON metadata."""
     if not model_path.exists():
         raise FileNotFoundError(f"Saved model not found at {model_path}")
     if not metadata_path.exists():
@@ -26,13 +22,10 @@ def load_model_and_metadata(
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     return model, metadata
 
-
 def load_cleaned_benchmark_data(
     cleaned_path: Path = PROCESSED_DATA_PATH,
 ) -> pd.DataFrame:
-    """Load the cleaned salary dataset (n=324) for benchmark charts."""
     return pd.read_csv(cleaned_path)
-
 
 def validate_user_inputs(
     age: int | float,
@@ -41,7 +34,6 @@ def validate_user_inputs(
     job_title: str,
     years_of_experience: float,
 ) -> list[str]:
-    """Validate user inputs and return a list of human-readable warnings/errors."""
     errors: list[str] = []
     if age < 18 or age > 80:
         errors.append("Age must be between 18 and 80.")
@@ -59,7 +51,6 @@ def validate_user_inputs(
         errors.append("Job Title cannot be empty.")
     return errors
 
-
 def predict_salary(
     model: Any,
     age: int | float,
@@ -68,7 +59,6 @@ def predict_salary(
     job_title: str,
     years_of_experience: float,
 ) -> float:
-    """Predict annual salary in USD using the saved end-to-end Pipeline."""
     errors = validate_user_inputs(
         age=age,
         gender=gender,

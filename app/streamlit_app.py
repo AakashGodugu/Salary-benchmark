@@ -1,5 +1,3 @@
-"""Streamlit Salary Benchmarking & Statistical Analysis Dashboard."""
-
 from __future__ import annotations
 
 import sys
@@ -29,7 +27,6 @@ st.set_page_config(
     layout="wide",
 )
 
-# Remove Streamlit deploy button and header toolbar
 st.markdown(
     """
     <style>
@@ -42,22 +39,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
 @st.cache_resource
 def get_model_bundle():
     return load_model_and_metadata()
-
 
 @st.cache_data
 def get_data():
     return load_cleaned_benchmark_data()
 
-
 @st.cache_data
 def get_table(filename: str) -> pd.DataFrame | None:
     path = TABLES_DIR / filename
     return pd.read_csv(path) if path.exists() else None
-
 
 def main():
     st.title("💼 Salary Benchmarking & Statistical Analysis")
@@ -72,7 +65,6 @@ def main():
         st.error(f"Failed to load model or dataset: {exc}")
         st.stop()
 
-    # Sidebar — Navigation & Model Summary
     page = st.sidebar.radio(
         "Navigation",
         [
@@ -125,7 +117,6 @@ def main():
                 m2.metric(f"{education} Median", f"${edu_group.median():,.0f}")
                 m3.metric("Dataset Percentile", f"{pct_rank:.1f}th")
 
-                # Benchmark curve across experience for selected profile
                 exp_grid = np.linspace(0, 25, 51)
                 curve_df = pd.DataFrame(
                     {
@@ -243,7 +234,6 @@ def main():
         if fset_tbl is not None:
             st.markdown("**All Feature Set × Model Combinations**")
             st.dataframe(fset_tbl, use_container_width=True)
-
 
 if __name__ == "__main__":
     main()

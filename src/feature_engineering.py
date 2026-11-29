@@ -194,111 +194,47 @@ def _gender_binary_encode(df: pd.DataFrame) -> pd.Series:
     return df["Gender"].map({"Male": 1, "Female": 0}).fillna(0).astype(int)
 
 
-def build_pipeline_set_A(df_train: pd.DataFrame) -> dict[str, Any]:
-    """Feature Set A — Core Numerical (low collinearity, high interpretability).
-
-    Features used:
-    - Years of Experience (continuous, scaled)
-    - Education_Rank (ordinal 1–3, scaled)
-    - Seniority_Rank  (ordinal 1–6, scaled)
-    - Experience_Squared (polynomial, scaled)
-    - Exp_x_Edu (interaction, scaled)
-
-    Age is *excluded* from this set to avoid multicollinearity with Experience.
-    Gender and Job Title OHE are excluded to keep the model minimally parametric.
-
-    Returns a dict with 'pipeline' (fitted), 'feature_names', 'X_train', 'y_train'.
-    """
+def _build_num_pipeline(
+    df_train: pd.DataFrame, num_features: list[str], set_name: str, notes: str
+) -> dict[str, Any]:
     df_feat = add_derived_features(df_train)
-
-    num_features = [
-        "Years of Experience",
-        "Education_Rank",
-        "Seniority_Rank",
-        "Experience_Squared",
-        "Exp_x_Edu",
-    ]
-
+    if "Gender_Binary" in num_features:
+        df_feat["Gender_Binary"] = _gender_binary_encode(df_feat)
     X = df_feat[num_features].copy()
     y = df_train[TARGET_COLUMN].copy()
-
     preprocessor = ColumnTransformer(
-        transformers=[
-            ("scaler", StandardScaler(), num_features),
-        ],
-        remainder="drop",
+        transformers=[("scaler", StandardScaler(), num_features)], remainder="drop"
     )
     pipeline = Pipeline([("preprocessor", preprocessor)])
-    X_transformed = pipeline.fit_transform(X)
-    feature_names = num_features  # names preserved after StandardScaler
-
     return {
-        "set_name": "A — Core Numerical (no Age, no OHE)",
+        "set_name": set_name,
         "pipeline": pipeline,
-        "feature_names": feature_names,
-        "X_train": X_transformed,
+        "feature_names": num_features,
+        "X_train": pipeline.fit_transform(X),
         "y_train": y.to_numpy(),
         "raw_features_used": num_features,
-        "notes": (
-            "Age excluded: r(Age, Exp)=0.979 (near-perfect collinearity). "
-            "Years of Experience retained: slightly stronger r with Salary (0.925 vs 0.917). "
-            "Polynomial and interaction terms added to capture non-linearity."
-        ),
+        "notes": notes,
     }
+
+
+def build_pipeline_set_A(df_train: pd.DataFrame) -> dict[str, Any]:
+    """Feature Set A — Core Numerical (low collinearity, high interpretability)."""
+    return _build_num_pipeline(
+        df_train,
+        ["Years of Experience", "Education_Rank", "Seniority_Rank", "Experience_Squared", "Exp_x_Edu"],
+        "A — Core Numerical (no Age, no OHE)",
+        "Age excluded: r(Age, Exp)=0.979 (near-perfect collinearity). Years of Experience retained: slightly stronger r with Salary (0.925 vs 0.917). Polynomial and interaction terms added to capture non-linearity.",
+    )
 
 
 def build_pipeline_set_B(df_train: pd.DataFrame) -> dict[str, Any]:
-    """Feature Set B — Full Numerical + Gender (richer, documented multicollinearity).
-
-    Features used:
-    - All Set A features
-    - Age (retained with VIF documented — Ridge/RF handle it; plain OLS struggles)
-    - Gender_Binary (Male=1, Female=0)
-
-    Age is included here deliberately because:
-    1. It carries residual salary signal beyond Experience alone.
-    2. Tree-based models (Random Forest, GBM) are immune to multicollinearity.
-    3. Ridge regression penalises collinear coefficients implicitly.
-    4. Excluding Age from all models would prevent studying age-salary dynamics.
-    """
-    df_feat = add_derived_features(df_train)
-    df_feat["Gender_Binary"] = _gender_binary_encode(df_feat)
-
-    num_features = [
-        "Years of Experience",
-        "Age",
-        "Education_Rank",
-        "Seniority_Rank",
-        "Experience_Squared",
-        "Exp_x_Edu",
-        "Gender_Binary",
-    ]
-
-    X = df_feat[num_features].copy()
-    y = df_train[TARGET_COLUMN].copy()
-
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("scaler", StandardScaler(), num_features),
-        ],
-        remainder="drop",
+    """Feature Set B — Full Numerical + Gender (richer, documented multicollinearity)."""
+    return _build_num_pipeline(
+        df_train,
+        ["Years of Experience", "Age", "Education_Rank", "Seniority_Rank", "Experience_Squared", "Exp_x_Edu", "Gender_Binary"],
+        "B — Full Numerical + Gender (Age retained, VIF documented)",
+        "Age retained alongside Experience. VIF(Age) ≈ 24, VIF(Exp) ≈ 24. Acceptable for Ridge/RF/GBM; use with caution for plain OLS. Gender encoded as binary (Male=1, Female=0).",
     )
-    pipeline = Pipeline([("preprocessor", preprocessor)])
-    X_transformed = pipeline.fit_transform(X)
-
-    return {
-        "set_name": "B — Full Numerical + Gender (Age retained, VIF documented)",
-        "pipeline": pipeline,
-        "feature_names": num_features,
-        "X_train": X_transformed,
-        "y_train": y.to_numpy(),
-        "raw_features_used": num_features,
-        "notes": (
-            "Age retained alongside Experience. VIF(Age) ≈ 24, VIF(Exp) ≈ 24. "
-            "Acceptable for Ridge/RF/GBM; use with caution for plain OLS. "
-            "Gender encoded as binary (Male=1, Female=0)."
-        ),
-    }
 
 
 def build_pipeline_set_C(

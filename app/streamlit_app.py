@@ -29,6 +29,19 @@ st.set_page_config(
     layout="wide",
 )
 
+# Remove Streamlit deploy button and header toolbar
+st.markdown(
+    """
+    <style>
+    .stAppDeployButton, .stDeployButton, [data-testid="stAppDeployButton"], [data-testid="stToolbarActions"], header [data-testid="stToolbarActions"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 @st.cache_resource
 def get_model_bundle():
